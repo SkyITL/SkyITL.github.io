@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scoring on the move — Sky Liu</title>
+<meta name="description" content="If our robot travels right at 40 inches per second and the ball spends half a second in the air, the ball travels 20 inches to the right just from the robot’s motion.">
+<link rel="canonical" href="https://skyitl.github.io/control/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../notes.css">
+
+</head>
+<body id="top" class="notebook">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+ <nav class="wrap" aria-label="Main">
+  <a class="brand" href="../" aria-label="Sky Liu home"><img src="../assets/mark.svg" width="31" height="31" alt=""><span>Sky Liu</span></a>
+  <a href="../ftc/">FTC portfolio</a>
+  <a href="../#writing">Writing</a>
+  <a href="https://github.com/SkyITL">GitHub</a>
+ </nav>
+</header>
+<main id="main" class="paper">
+ <div class="intro">
+  <p class="eyebrow">FTC 19600 · Lead programmer</p>
+  <h1>Scoring on the move</h1>
+  <p class="lede">If our robot travels right at 40 inches per second and the ball spends half a second in the air, the ball travels 20 inches to the right just from the robot’s motion.</p>
+ </div>
+ <div class="lab">
+  <h3>Where should we aim?</h3>
+  <p>In this example, 20 inches to the left. I used the opposite of the chassis velocity multiplied by the ball’s flight time to shift our target.</p>
+  <div class="refs"><a href="../#robotics">Try the aiming simulator →</a><a href="https://mp.weixin.qq.com/s/mv4ogIyT3ojhDU6DUsz63A" hreflang="zh">Our original guide</a></div>
+ </div>
+ <section id="calibration">
+  <h2>Two months behind one equation</h2>
+  <p>To help three new programmers diagnose a miss, I broke our shooter into four questions.</p>
+  <ol class="stages">
+   <li><strong>Location</strong>Where are we, and how fast are we moving?</li>
+   <li><strong>Launch</strong>At rest, which hood position and flywheel speed work from here? How long is the ball in the air?</li>
+   <li><strong>Motion</strong>How much sideways and forward velocity will the ball inherit from the chassis?</li>
+   <li><strong>Execution</strong>Has the flywheel reached the requested speed, and can it recover before the next ball arrives?</li>
+  </ol>
+  <p>The corrected target sometimes fell outside the distances we used for stationary shots. We had to extend our calibration there, too. Before nationals, I shared our method and the conditions that had made it unreliable on our robots.</p>
+ </section>
+ <section id="flight">
+  <h2>What the wide goal hid</h2>
+  <p>In DECODE, my code compensated for movement by borrowing the settings for a shot from another distance. I wanted to change the horizontal speed of the ball. Changing the hood and flywheel settings together also changed its vertical speed, which could invalidate the flight time I had just used.</p>
+  <p>When I spoke with California’s Team 24006, I proposed measuring exit speed and angle for combinations of hood and flywheel settings. I could then look for a combination that preserves vertical speed while correcting horizontal motion.</p>
+ </section>
+ <section id="position">
+  <h2>When a slower camera could help</h2>
+  <p>Late in matches, our shots tended to miss in the same direction. Our position estimate could drift by about ten inches. We had an older 1920 × 1080 camera with a narrower field of view than our 640 × 480 Limelight. A field marker would span more pixels.</p>
+  <p>My idea was to let odometry track the robot as it moved. When accumulated drift exceeded the camera’s expected error, a one-second stop could give us time to collect a fresh image and correct the position estimate.</p>
+  <div class="refs"><a href="https://mp.weixin.qq.com/s/ioYyp3FhH0nb9UyTLP5B8g" hreflang="zh">Camera geometry notes in Chinese</a></div>
+ </section>
+ <section id="flywheel">
+  <h2>When should the controller adjust motor power?</h2>
+  <p>Each ball briefly slows the flywheel. A drop in battery voltage can leave it running too slowly for the rest of the match. If I recalibrate the motor after every ball, I risk sending the next one too far.</p>
+  <p>My controller corrects the speed as it runs. It also checks for a persistent error over ten consecutive readings while the robot is moving slowly. Only then does it revise the baseline power it expects to need at that speed.</p>
+  <p>A heavier flywheel can store more energy between shots. That helps with consecutive shots, but it also makes a rapid change in speed harder when the driver brakes.</p>
+ </section>
+ <section id="braking">
+  <h2>When the driver brakes</h2>
+  <p>As we back away, my code speeds up the flywheel. If our driver brakes, the wheel can take 300 milliseconds to slow down enough. A well-timed prediction can still leave us shooting too far.</p>
+  <p>I’m investigating how far short of center to aim at each speed. I have to leave enough room for errors in our position and launch velocity before I can use the remaining margin for a sudden stop.</p>
+ </section>
+ <section class="further">
+  <h2>Related work</h2>
+  <a href="../motion/">Compare four forecast horizons <span aria-hidden="true">→</span></a>
+  <a href="../vision/">Object detection on the robot <span aria-hidden="true">→</span></a>
+ </section>
+</main>
+<footer class="wrap"><span>© 2026 Sky Liu</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -105,6 +105,9 @@
   <button class="close" aria-label="Close project" autofocus><svg class="icon"><use href="#plus"/></svg></button>
   <p class="eyebrow">FTC 19600 · Lead programmer</p>
   <h2 id="robot-title">Scoring on the move</h2>
+  <div class="resource">
+   <a class="link" href="ftc/">FTC portfolio · Three seasons with Team 19600 <svg class="icon"><use href="#arrow"/></svg></a>
+  </div>
   <p>Our driver wanted to keep collecting balls while shooting. The ball inherits the robot’s sideways velocity. If the robot is moving right when it shoots straight at the goal, the ball can miss to the right.</p>
   <p>In DECODE, I used the robot’s velocity and the ball’s flight time to shift our aim. Try changing the robot’s sideways speed in this simplified overhead view.</p>
   <div class="demo aim">
@@ -128,6 +131,11 @@
    <p class="note" aria-live="polite" id="aim-note"></p>
   </div>
   <p>The example assumes a steady speed and half a second in flight. Braking introduces another constraint. Our flywheel can take 300 milliseconds to slow down. I’m testing how much of the goal’s width we can use to absorb that error.</p>
+  <div class="resource">
+   <a class="link" href="control/">How I calibrated our moving shots <svg class="icon"><use href="#arrow"/></svg></a>
+   <a class="link" href="motion/">Motion prediction and flywheel tests <svg class="icon"><use href="#arrow"/></svg></a>
+   <a class="link" href="vision/">MobileNetV2 and my smaller detector <svg class="icon"><use href="#arrow"/></svg></a>
+  </div>
   <div class="rule"></div>
   <h3>Sharing the work</h3>
   <p>When Brazil’s Team 23504 asked how we trained our vision model, I wrote a tutorial. The sample dataset has 17 labeled images, enough to try the workflow before collecting your own. The original notebook uses TensorFlow 2.13.</p>

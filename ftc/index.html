@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FTC Team 19600 — Sky Liu</title>
+<meta name="description" content="My work on Team 19600 over three FIRST Tech Challenge seasons, from computer vision to aiming on the move and controlling two launchers.">
+<link rel="canonical" href="https://skyitl.github.io/ftc/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../notes.css">
+<style>
+.notebook .paper{width:min(88%,920px);padding-top:clamp(32px,5vw,68px)}
+.season-cover{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:3%;padding-bottom:38px}
+.season-cover img{width:100%;height:auto;filter:drop-shadow(0 14px 12px #123e791c)}
+.season-cover .lede{font-size:clamp(19px,2vw,23px)}
+.paper section{display:grid;grid-template-columns:170px 1fr;gap:2.6%}
+.paper section .eyebrow{margin:6px 0 0}
+.paper .eyebrow span{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.paper .refs a{display:inline-block}
+@media(max-width:750px){
+ .paper section{display:block}
+ .paper section .eyebrow{margin:0 0 10px}
+ .paper .eyebrow span{display:inline;margin-left:10px}
+ .season-cover{grid-template-columns:1.4fr 1fr}
+}
+@media(max-width:560px){
+ .season-cover{display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
+ .season-cover img{width:min(60%,205px)}
+}
+</style>
+</head>
+<body class="notebook" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <nav class="wrap" aria-label="Main">
+  <a class="brand" href="../" aria-label="Sky Liu home"><img src="../assets/mark.svg" width="31" height="31" alt=""><span>Sky Liu</span></a>
+  <a href="../#projects">Projects</a>
+  <a href="../#writing">Writing</a>
+  <a href="https://github.com/SkyITL">GitHub</a>
+ </nav>
+</header>
+<main id="main" class="paper">
+ <div class="season-cover">
+  <div>
+   <p class="eyebrow">FIRST Tech Challenge · Shanghai</p>
+   <h1>Team 19600</h1>
+   <p class="lede">As lead programmer, I write the routines our robot runs on its own and the controls our drivers use during matches. Here’s what I worked on over three seasons.</p>
+   <div class="refs"><a href="../#robotics">Try the aiming simulator →</a></div>
+  </div>
+  <img src="../assets/intake.webp" width="1300" height="1215" alt="A rendering of our intake showing the blue rollers that pull balls into the robot.">
+ </div>
+ <section id="vision">
+  <p class="eyebrow">2024–25 <span>Into the Deep</span></p>
+  <div>
+   <h2>Finding game pieces</h2>
+   <p>I trained a vision model to recognize red, blue and yellow game pieces and wrote autonomous routines to collect them. Our alliance won Run for the Robots in Kentucky, where Team 19600 also earned the Secretariat Division Control Award.</p>
+   <p>After Brazil’s Team 23504 asked how we trained the detector, I published a notebook with 17 labeled images so other teams could try it. Our model processed eight frames a second. I then experimented with a smaller network for a camera looking for just one shape.</p>
+   <div class="refs">
+    <a href="../vision/">Training and calibration →</a>
+    <a href="../vision/#smaller">Smaller detector →</a>
+    <a href="https://github.com/SkyITL/FTC-Object-Detection-Tutorial">Training notebook</a>
+   </div>
+   <p class="fine">FIRST results · <a href="https://ftc-events.firstinspires.org/2024/FPERR/awards">Winning Alliance</a> · <a href="https://ftc-events.firstinspires.org/2024/FPERRSEC/awards">Division Control Award</a></p>
+  </div>
+ </section>
+ <section id="aiming">
+  <p class="eyebrow">2025–26 <span>DECODE</span></p>
+  <div>
+   <h2>Scoring on the move</h2>
+   <p>I developed the aiming algorithm that made us China’s first FTC team to score on the move in DECODE. I calculated how far the robot’s motion would carry a ball during its flight, then shifted our aim in the opposite direction.</p>
+   <p>We spent two months calibrating the launcher. Before nationals, I shared our method and the conditions under which it lost accuracy. I later found a problem with the calculation itself. Adjusting the launcher to change horizontal speed could also change the ball’s time in the air.</p>
+   <div class="refs">
+    <a href="../control/">How I calculated and tested our aim →</a>
+    <a href="https://mp.weixin.qq.com/s/mv4ogIyT3ojhDU6DUsz63A" hreflang="zh">Team guide in Chinese</a>
+   </div>
+  </div>
+ </section>
+ <section id="launchers">
+  <p class="eyebrow">2026–27 <span>Current season</span></p>
+  <div>
+   <h2>One intake, two ball sizes</h2>
+   <p>I rewrote the controls for our two turrets and tuned the larger launcher to keep shots consistent as battery voltage dropped. When the intake jammed, I wrote a test to measure motor current. A teammate and I found two places where a large ball got stuck. Replacing the rigid floor with rubber bands gave it room to pass. Peak current fell from eight amps to five.</p>
+   <p>We won the Hangzhou qualifier with Team 19859. To see whether one lighter launcher could handle both sizes, I designed, printed and tested guides that let the flywheel slide back. The larger balls compressed inconsistently, so the prototype couldn’t match the accuracy we needed.</p>
+   <div class="refs">
+    <a href="../control/#flywheel">Keeping the flywheel up to speed →</a>
+    <a href="https://ftc-events.firstinspires.org/2026/CNHAQ1/awards">Hangzhou results</a>
+   </div>
+  </div>
+ </section>
+ <section id="uncertainty">
+  <p class="eyebrow">In progress <span>Motion control</span></p>
+  <div>
+   <h2>What if the driver brakes?</h2>
+   <p>My neural network nearly halved the error in our velocity forecast 120 milliseconds ahead. In simulation, using that forecast nearly doubled the error in how far the ball traveled. The flywheel can take 300 milliseconds to slow down enough.</p>
+   <p>I’m estimating how much of the goal’s opening we need to allow for position error and the spread of our shots. The remaining space tells me how far short of center I can aim to give us room to overshoot when the driver brakes.</p>
+   <div class="refs">
+    <a href="../motion/">Compare four prediction intervals →</a>
+    <a href="../control/#position">Correcting position drift →</a>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span>© 2026 Sky Liu</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

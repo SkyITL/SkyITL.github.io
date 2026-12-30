@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight frames a second — Sky Liu</title>
+<meta name="description" content="That was the speed of my MobileNetV2 detector on our robot’s Raspberry Pi. I wanted double digits. How much of the network did I need to find red, blue and yellow game pieces?">
+<link rel="canonical" href="https://skyitl.github.io/vision/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../notes.css">
+
+</head>
+<body id="top" class="notebook">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+ <nav class="wrap" aria-label="Main">
+  <a class="brand" href="../" aria-label="Sky Liu home"><img src="../assets/mark.svg" width="31" height="31" alt=""><span>Sky Liu</span></a>
+  <a href="../ftc/">FTC portfolio</a>
+  <a href="../#writing">Writing</a>
+  <a href="https://github.com/SkyITL">GitHub</a>
+ </nav>
+</header>
+<main id="main" class="paper">
+ <div class="intro">
+  <p class="eyebrow">FTC 19600 · Computer vision</p>
+  <h1>Eight frames a second</h1>
+  <p class="lede">That was the speed of my MobileNetV2 detector on our robot’s Raspberry Pi. I wanted double digits. How much of the network did I need to find red, blue and yellow game pieces?</p>
+ </div>
+ <section id="mobilenet">
+  <h2>A detector other teams could train</h2>
+  <p>After the 2025 Run for the Robots competition, Brazil’s Team 23504 asked how we trained our Limelight 3A. I wrote a Colab notebook that takes a team from labeled images to a quantized TensorFlow Lite model.</p>
+  <p>I started with SSD MobileNetV2 FPNLite at 320 × 320 pixels, pretrained on COCO. The example includes 17 labeled images so another team can try every step before collecting its own data.</p>
+  <div class="refs">
+   <a href="https://github.com/SkyITL/FTC-Object-Detection-Tutorial">Training tutorial on GitHub</a>
+   <a href="https://mp.weixin.qq.com/s/hH1mJC32hTceNJbosnEF1w" hreflang="zh">Team announcement</a>
+  </div>
+  <p class="fine">The original notebook targets TensorFlow 2.13. Its README describes the environment requirements.</p>
+ </section>
+ <section id="calibration">
+  <h2>What changed during export?</h2>
+  <p>I ran the exported model on a frame I had already tested. Some boxes landed on the black border of the image. I had skipped a calibration step. I gave the converter sample images to estimate the range of values it had to represent with integers.</p>
+  <figure>
+   <div class="photos">
+    <a href="before.png"><strong>First export</strong><img src="before.png" alt="Several cyan boxes land on the blank border or empty floor." width="637" height="658"></a>
+    <a href="after.png"><strong>With calibration</strong><img src="after.png" alt="More boxes now line up with game pieces, though the displayed color labels are still shifted." width="637" height="658"></a>
+   </div>
+   <figcaption>Same camera frame, July 14, 2025. More boxes landed on pieces after calibration. The displayed class names in this early test were still offset.</figcaption>
+  </figure>
+  <div class="refs"><a href="https://mp.weixin.qq.com/s/uUyMrhPPaZYgIaEB_4bi9Q" hreflang="zh">Original calibration notes in Chinese</a></div>
+ </section>
+ <section id="smaller">
+  <h2>Could I make it smaller?</h2>
+  <p>Our robot saw the same shape from different angles. I tried designing a smaller, YOLO-inspired detector around that narrower task. Changing the architecture meant I could no longer reuse the MobileNetV2 weights directly.</p>
+  <p>Trained from scratch on our images, the smaller network drew many overlapping boxes. I started a small pretraining experiment on my Mac. My July notes record the early predictions. I don’t have a final speed comparison for this model.</p>
+  <figure class="figure-wide">
+   <a href="predictions.png"><img src="predictions.png" loading="lazy" width="1080" height="450" alt="Four early test frames with overlapping red, yellow and blue prediction boxes around the game pieces."></a>
+   <figcaption>Predictions from the smaller detector, preserved in my July 30 post. The 8 fps measurement was for the earlier MobileNetV2 model.</figcaption>
+  </figure>
+  <div class="refs"><a href="https://mp.weixin.qq.com/s/MSd__NQCUT1Ib_Nhm4MHUQ" hreflang="zh">July 30 experiment in Chinese</a><a href="https://mp.weixin.qq.com/s/BpCG09PFHTyb16VVD2H--Q" hreflang="zh">Original speed target</a></div>
+ </section>
+ <section id="decode">
+  <h2>A new season of training data</h2>
+  <p>For DECODE, I returned to the tutorial pipeline with 1,104 training examples. The separate repository shows sample predictions on the new game pieces.</p>
+  <div class="refs"><a href="https://github.com/SkyITL/Decode-1104">DECODE results on GitHub</a></div>
+ </section>
+ <section class="further">
+  <h2>Related work</h2>
+  <a href="../control/#position">Choosing a camera to correct drift <span aria-hidden="true">→</span></a>
+  <a href="../motion/">Predicting the robot’s motion <span aria-hidden="true">→</span></a>
+ </section>
+</main>
+<footer class="wrap"><span>© 2026 Sky Liu</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

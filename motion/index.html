@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A better forecast. A longer miss. — Sky Liu</title>
+<meta name="description" content="My model nearly halved the error in predicting our robot’s velocity 120 milliseconds ahead. Feeding that prediction to the simulated shooter nearly doubled its range error.">
+<link rel="canonical" href="https://skyitl.github.io/motion/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../notes.css">
+<script src="compare.js" defer></script>
+</head>
+<body id="top" class="notebook">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+ <nav class="wrap" aria-label="Main">
+  <a class="brand" href="../" aria-label="Sky Liu home"><img src="../assets/mark.svg" width="31" height="31" alt=""><span>Sky Liu</span></a>
+  <a href="../ftc/">FTC portfolio</a>
+  <a href="../#writing">Writing</a>
+  <a href="https://github.com/SkyITL">GitHub</a>
+ </nav>
+</header>
+<main id="main" class="paper">
+ <div class="intro">
+  <p class="eyebrow">FTC 19600 · Machine learning</p>
+  <h1>A better forecast. A longer miss.</h1>
+  <p class="lede">My model nearly halved the error in predicting our robot’s velocity 120 milliseconds ahead. Feeding that prediction to the simulated shooter nearly doubled its range error.</p>
+ </div>
+ <div class="lab" id="replay">
+  <h3>How far ahead should we look?</h3>
+  <div class="switch" role="group" aria-label="Forecast horizon in milliseconds" hidden>
+   <button type="button" aria-pressed="false">30 ms</button>
+   <button type="button" aria-pressed="false">60 ms</button>
+   <button type="button" aria-pressed="false">90 ms</button>
+   <button type="button" aria-pressed="true">120 ms</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true" id="readings">
+   <div class="lines">
+    <strong>Velocity error · in/s</strong>
+    <div class="line">Baseline<i style="--w:100%"></i><b>9.26</b></div>
+    <div class="line">Model<i style="--w:50.35%"></i><b>4.66</b></div>
+   </div>
+   <div class="lines">
+    <strong>Simulated range error · in</strong>
+    <div class="line">Baseline<i style="--w:52%"></i><b>1.70</b></div>
+    <div class="line">Model<i style="--w:100%"></i><b>3.28</b></div>
+   </div>
+   <p>At 120 ms, velocity error fell 50% and simulated range error rose 92%.</p>
+  </div>
+  <p class="fine">Lower is better. Each pair has its own scale. The baseline assumes the robot keeps its current velocity.</p>
+ </div>
+ <section id="training">
+  <h2>What could the robot know?</h2>
+  <p>I stripped the recording program down to the drivetrain and buffered the readings in memory. I recorded ordinary driving and separate runs with short bursts of acceleration and braking.</p>
+  <p>In an early training setup, I found that the model could see the driver’s commands during the very interval it was supposed to predict. I rebuilt that input using only past commands. The predictor also used recent motion, elapsed time and errors from earlier forecasts.</p>
+  <p>During repeated starts and stops, the network sometimes predicted motion while the robot was stationary. I froze the rest of the network and fine-tuned the part that corrects its errors, giving those sequences more weight.</p>
+ </section>
+ <section id="results">
+  <h2>Two tests of the same idea</h2>
+  <p>First, I compared predicted velocity with held-out driving data. Then I replayed the flywheel controller on a separate set of 14,539 validation samples within the field. I converted its simulated speed errors into equivalent shooting distances using the launcher calibration.</p>
+  <table id="horizons">
+   <caption>Root mean square error by forecast horizon</caption>
+   <thead><tr><th scope="col">Ahead</th><th scope="col">Baseline<br>in/s</th><th scope="col">Model<br>in/s</th><th scope="col">Baseline<br>in</th><th scope="col">Model<br>in</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">30 ms</th><td>3.3416</td><td>2.6586</td><td>1.7046</td><td>1.7600</td></tr>
+    <tr><th scope="row">60 ms</th><td>5.4058</td><td>3.3005</td><td>1.7046</td><td>2.1263</td></tr>
+    <tr><th scope="row">90 ms</th><td>7.2939</td><td>3.7769</td><td>1.7046</td><td>2.7121</td></tr>
+    <tr><th scope="row">120 ms</th><td>9.2561</td><td>4.6600</td><td>1.7046</td><td>3.2790</td></tr>
+   </tbody>
+  </table>
+  <p class="fine">The two columns in inches describe a simulation. Actual landing positions were outside the scope of this test.</p>
+  <div class="refs"><a href="horizons.csv" download>Download all four comparisons (CSV)</a></div>
+ </section>
+ <section id="flywheel">
+  <h2>When did the wheel start slowing?</h2>
+  <p>I had interpreted an earlier speed-change test as evidence that the motor took roughly 200 ms to respond. When I cut power to a spinning wheel, the encoder trace showed it starting to slow almost immediately. Reaching a much lower target speed could still take 300 ms.</p>
+  <p>That distinction changed what I wanted to control. When we brake, how much room can I leave for overshoot by aiming short of the center?</p>
+ </section>
+ <section id="deployment">
+  <h2>Running the model on Android</h2>
+  <p>I exported an early model to ONNX and ran it in Java on our robot. I measured about 3 ms per prediction on that build. The 120 ms figure describes how far ahead I was predicting.</p>
+  <p>For a later 30 ms model, I tested six architectures and selected a recurrent network with 20,027 parameters. In an offline check, its Java implementation matched the Python outputs to within 0.00001 over 42,726 predictions. That version still needs its own on-device timing test.</p>
+ </section>
+ <section class="further">
+  <h2>Related work</h2>
+  <a href="../control/#braking">Why we might aim off-center <span aria-hidden="true">→</span></a>
+  <a href="../vision/">A detector small enough for our camera <span aria-hidden="true">→</span></a>
+ </section>
+</main>
+<footer class="wrap"><span>© 2026 Sky Liu</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

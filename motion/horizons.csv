@@ -1,0 +1,5 @@
+forecast_ms,held_out_motion_n,baseline_velocity_rmse_in_per_s,predicted_velocity_rmse_in_per_s,field_valid_validation_n,baseline_simulated_range_rmse_in,predicted_simulated_range_rmse_in
+30,42729,3.3416,2.6586,14539,1.7046,1.7600
+60,42717,5.4058,3.3005,14539,1.7046,2.1263
+90,42701,7.2939,3.7769,14539,1.7046,2.7121
+120,42688,9.2561,4.6600,14539,1.7046,3.2790
