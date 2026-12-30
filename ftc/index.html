@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FTC Team 19600 — Sky Liu</title>
-<meta name="description" content="My work on Team 19600 over three FIRST Tech Challenge seasons, from computer vision to aiming on the move and controlling two launchers.">
+<meta name="description" content="Sky Liu’s work over three seasons with FIRST Tech Challenge Team 19600, including autonomous navigation, computer vision, intake design, motion prediction, controls and hardware testing.">
 <link rel="canonical" href="https://skyitl.github.io/ftc/">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
@@ -18,13 +18,19 @@
 .paper section .eyebrow{margin:6px 0 0}
 .paper .eyebrow span{display:block;color:var(--muted);font-size:14px;margin-top:3px}
 .paper .refs a{display:inline-block}
+.paper .contents{list-style:none;padding:0;margin:0 0 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px 22px}
+.paper .contents a{font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 0;min-height:44px}
+.paper .contents a::after{content:"↓";opacity:.75}
 @media(max-width:750px){
+ .paper .contents{grid-template-columns:repeat(2,1fr);gap:0 16px}
  .paper section{display:block}
  .paper section .eyebrow{margin:0 0 10px}
  .paper .eyebrow span{display:inline;margin-left:10px}
  .season-cover{grid-template-columns:1.4fr 1fr}
 }
 @media(max-width:560px){
+ .paper .contents{margin-bottom:20px}
+ .paper .contents a{font-size:15px}
  .season-cover{display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
  .season-cover img{width:min(60%,205px)}
 }
@@ -45,11 +51,32 @@
   <div>
    <p class="eyebrow">FIRST Tech Challenge · Shanghai</p>
    <h1>Team 19600</h1>
-   <p class="lede">As lead programmer, I write the routines our robot runs on its own and the controls our drivers use during matches. Here’s what I worked on over three seasons.</p>
+   <p class="lede">Over three seasons, I’ve written our autonomous routines and driver controls, built an encoder rig and prototyped launcher parts. As lead programmer, I also trained three teammates to diagnose missed shots.</p>
    <div class="refs"><a href="../#robotics">Try the aiming simulator →</a></div>
   </div>
   <img src="../assets/intake.webp" width="1300" height="1215" alt="A rendering of our intake showing the blue rollers that pull balls into the robot.">
  </div>
+ <ul class="contents" aria-label="My work on Team 19600">
+  <li><a href="#navigation">Path tracking</a></li>
+  <li><a href="#vision">Object detection</a></li>
+  <li><a href="#intake">Intake jams</a></li>
+  <li><a href="#aiming">Moving shots</a></li>
+  <li><a href="#launchers">Launcher design</a></li>
+  <li><a href="#feedback">Flywheel control</a></li>
+  <li><a href="#timing">Motor tests</a></li>
+  <li><a href="#uncertainty">Prediction and error</a></li>
+  <li><a href="#mentoring">Training teammates</a></li>
+ </ul>
+ <section id="navigation">
+  <p class="eyebrow">Navigation <span>Pedro Pathing</span></p>
+  <div>
+   <h2>Finding the nearest point on a curve</h2>
+   <p>To steer back onto a planned route, our robot repeatedly finds the closest point on the curve. In the few milliseconds between updates, the robot usually moves very little. The last answer gives us a useful starting point.</p>
+   <p>Working with Pedro Pathing developers, I proposed using a local Taylor approximation around the previous value of the curve parameter. In our tests, that sped up the nearest-point calculation roughly twentyfold.</p>
+   <p>Tracking the robot’s actual position posed a separate problem. When our shots started missing in the same direction late in matches, I proposed correcting accumulated drift with a camera reading whenever we stopped long enough for a fresh frame.</p>
+   <div class="refs"><a href="../control/#position">Choosing a camera for position corrections →</a></div>
+  </div>
+ </section>
  <section id="vision">
   <p class="eyebrow">2024–25 <span>Into the Deep</span></p>
   <div>
@@ -62,6 +89,15 @@
     <a href="https://github.com/SkyITL/FTC-Object-Detection-Tutorial">Training notebook</a>
    </div>
    <p class="fine">FIRST results · <a href="https://ftc-events.firstinspires.org/2024/FPERR/awards">Winning Alliance</a> · <a href="https://ftc-events.firstinspires.org/2024/FPERRSEC/awards">Division Control Award</a></p>
+  </div>
+ </section>
+ <section id="intake">
+  <p class="eyebrow">Intake <span>Two seasons</span></p>
+  <div>
+   <h2>Two ways to free a stuck ball</h2>
+   <p>Our driver discovered that pulsing the intake could dislodge a ball. I added 50-millisecond pauses to the automatic sequence. In my informal trials, the intake went from jamming about six times in ten attempts to once in twenty.</p>
+   <p>The following season, our robot kept losing power. I wrote a current-monitoring test and found two places where a larger ball jammed the intake. With the motor stalled, current reached eight amps. A teammate replaced the rigid floor with rubber bands so the ball could push downward as it passed. Peak current dropped to five amps, and the shutdowns stopped.</p>
+   <div class="refs"><a href="https://mp.weixin.qq.com/s/R9ScVoJhcoG_1jeAkH8oRw" hreflang="zh">My original intake tests in Chinese</a></div>
   </div>
  </section>
  <section id="aiming">
@@ -80,12 +116,29 @@
   <p class="eyebrow">2026–27 <span>Current season</span></p>
   <div>
    <h2>One intake, two ball sizes</h2>
-   <p>I rewrote the controls for our two turrets and tuned the larger launcher to keep shots consistent as battery voltage dropped. When the intake jammed, I wrote a test to measure motor current. A teammate and I found two places where a large ball got stuck. Replacing the rigid floor with rubber bands gave it room to pass. Peak current fell from eight amps to five.</p>
-   <p>We won the Hangzhou qualifier with Team 19859. To see whether one lighter launcher could handle both sizes, I designed, printed and tested guides that let the flywheel slide back. The larger balls compressed inconsistently, so the prototype couldn’t match the accuracy we needed.</p>
+   <p>Our competition robot used a separate turret for each ball size. I spent eight hours on the first day of testing working through assembly problems, including loose hardware and play in the smaller turret. I rewrote the controls for both turrets, tuned the autonomous routine and adjusted the larger launcher’s motor power as battery voltage fell. We won the Hangzhou qualifier with Team 19859.</p>
+   <p>After Hangzhou, I tried to replace both turrets with one lighter launcher. I designed, 3D-printed and tested bearing guides that let the flywheel slide back for a larger ball. Some balls spun in place. Reviewing the video, I suspected the balls’ stiffness was affecting both the wheel’s travel and the pressure on the ball. We kept the prototype off the competition robot.</p>
    <div class="refs">
-    <a href="../control/#flywheel">Keeping the flywheel up to speed →</a>
     <a href="https://ftc-events.firstinspires.org/2026/CNHAQ1/awards">Hangzhou results</a>
    </div>
+  </div>
+ </section>
+ <section id="feedback">
+  <p class="eyebrow">Feedback control <span>Flywheel speed</span></p>
+  <div>
+   <h2>Should the next shot get more power?</h2>
+   <p>Two things can slow a flywheel down. Launching a ball takes energy out of the wheel for a moment. As the battery drains, the same motor command can keep producing too little power.</p>
+   <p>I programmed the controller to correct the speed after each shot. To decide when to change the baseline power setting, I looked for a persistent error over ten consecutive readings while the robot was moving slowly.</p>
+   <div class="refs"><a href="../control/#flywheel">How the controller handles repeated shots →</a></div>
+  </div>
+ </section>
+ <section id="timing">
+  <p class="eyebrow">Hardware tests <span>Motors and servos</span></p>
+  <div>
+   <h2>When does a motor start to respond?</h2>
+   <p>I took apart an encoder wheel and coupled it to a motor, then a servo, using a hex shaft. I timed the interval between each command and the first change in the encoder reading. In this unloaded setup, I measured about 38 milliseconds for the motor and just over 60 for the servo.</p>
+   <p>On the robot, I logged flywheel speed while cutting power to a spinning wheel. It began slowing almost immediately. Reaching the lower speed needed for a shot could still take 300 milliseconds. That distinction mattered when I tested whether predicting a stop would let us shoot accurately through it.</p>
+   <div class="refs"><a href="../motion/#flywheel">How I tested the delay →</a></div>
   </div>
  </section>
  <section id="uncertainty">
@@ -96,8 +149,17 @@
    <p>I’m estimating how much of the goal’s opening we need to allow for position error and the spread of our shots. The remaining space tells me how far short of center I can aim to give us room to overshoot when the driver brakes.</p>
    <div class="refs">
     <a href="../motion/">Compare four prediction intervals →</a>
-    <a href="../control/#position">Correcting position drift →</a>
+    <a href="../control/#braking">Allowing for braking error →</a>
    </div>
+  </div>
+ </section>
+ <section id="mentoring">
+  <p class="eyebrow">Team training <span>Hangzhou</span></p>
+  <div>
+   <h2>Teaching three programmers to diagnose a miss</h2>
+   <p>To explain the shooting algorithm, I broke it down by what could go wrong. Did we know our location? Could we hit the shot at rest? Had we accounted for our motion? Did the flywheel reach the requested speed?</p>
+   <p>I encouraged the three new programmers to explain how we’d solved each problem. The next day, they presented the algorithm themselves.</p>
+   <div class="refs"><a href="../control/#calibration">The four steps we worked through →</a></div>
   </div>
  </section>
 </main>
