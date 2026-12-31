@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Philine — Sky Liu</title><link rel="canonical" href="https://skyitl.github.io/philine/">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../notes.css"><link rel="stylesheet" href="../style.css?v=musings1"><link rel="stylesheet" href="philine.css"><script defer src="philine.js"></script><link rel="stylesheet" href="../navigation.css?v=d565bb186d"><script defer src="../navigation.js?v=e15567c13e"></script></head>
+<body id="top" class="notebook philine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="wrap" aria-label="Main"><a class="brand" aria-label="Sky Liu, home" href="../"><img src="../assets/sky.webp" width="34" height="34" alt="">Sky Liu</a><a href="../projects/" aria-current="true">Projects</a><a href="../writing/">Writing</a><a href="../about/">About</a><a href="https://github.com/SkyITL">GitHub ↗</a></nav></header><div class="wayfinding"><div class="location-bar">
+  <div class="trail" role="navigation" aria-label="Breadcrumb">
+  <a class="home-link" href="../" aria-label="Home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 2.5 21 10v10a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"/></svg></a>
+  <a href="../projects/#philine">Projects</a><span aria-current="page" title="Philine">Philine</span></div><details class="local-menu"><summary><span class="section-name">Sections</span><span class="mobile-label">Sections</span></summary>
+ <div role="navigation" aria-label="On this page" class="local-links"><strong>On this page</strong><a href="#main">Play a note</a><a href="#implementation">Timing the hit</a><a href="#six-hundred">Scaling up</a></div></details></div></div>
+<main class="paper" id="main"><div class="phi-stage">
+  <div class="phi-lead">
+    <h1>Philine</h1>
+    <p class="phi-question">What if the lane moved?</p>
+    <p>I built this Python rhythm game for fun in Years 9 and 10. Each key has its own line. The line can turn or slide, and the note still has to arrive on time.</p>
+  </div>
+  <div class="phi-panel">
+    <svg viewBox="0 0 560 340" role="img" aria-label="A gold note travels along a pivoting line to a blue ring.">
+      <defs>
+        <pattern id="mesh" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.55" fill="#8994ff" opacity=".34"/></pattern>
+        <radialGradient id="halo"><stop stop-color="#42caff" stop-opacity=".58"/><stop offset="1" stop-color="#6c76ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spark"><stop stop-color="#ffac69" stop-opacity=".84"/><stop offset="1" stop-color="#fb6e25" stop-opacity="0"/></radialGradient>
+        <linearGradient id="streak"><stop stop-color="#a27dff" stop-opacity="0"/><stop offset=".48" stop-color="#ac8fff"/><stop offset="1" stop-color="#89e5ff"/></linearGradient>
+        <linearGradient id="gold"><stop stop-color="#fff5c1"/><stop offset="1" stop-color="#ff8948"/></linearGradient>
+      </defs>
+      <rect width="560" height="340" fill="url(#mesh)"/>
+      <path d="M140 260H420" fill="none" stroke="#626b9c" stroke-width="1.5" stroke-dasharray="4 7"/>
+      <g id="rail" transform="translate(360 260) rotate(37)">
+        <path d="M-410 0H0" stroke="#8975ff" stroke-width="15" opacity=".12"/>
+        <rect x="-410" y="-2.3" width="410" height="4.6" fill="url(#streak)"/>
+        <circle r="82" fill="url(#halo)"/>
+        <circle r="29" stroke="#67d6ff" fill="#193754" stroke-width="3"/>
+        <circle r="23" stroke="#bdf6ff" stroke-width="1.5" fill="#182343"/>
+        <g id="bead" transform="translate(-185 0)">
+          <circle r="70" fill="url(#spark)"/>
+          <rect x="-13" y="-25" width="26" height="50" rx="10" fill="url(#gold)" stroke="#fff7d8" stroke-width="3"/>
+          <path d="M-5 -13V13" stroke="#fff3ce" stroke-linecap="round" stroke-width="4"/>
+        </g>
+      </g>
+    </svg>
+    <div class="phi-controls" hidden>
+      <div class="phi-action"><button id="play-line" type="button">Start</button><output id="feedback" aria-live="polite">One note · 2 seconds</output></div>
+      <p>Press <kbd>D</kbd> or tap the button when gold meets blue.</p>
+      <label for="scrub">Inspect the movement <output id="offset" for="scrub" aria-live="off"></output></label>
+      <input id="scrub" type="range" min="-2000" max="250" step="1" value="-1120">
+    </div>
+  </div>
+</div>
+<div class="phi-story" id="implementation">
+  <p class="eyebrow">One-note demo</p>
+  <h2>I worked backward from the hit.</h2>
+  <p>Every frame, I take the time left until the hit and multiply it by the note’s speed. That tells me how far back along the line to draw the note. When the time runs out, that distance is zero, wherever the target has moved.</p>
+  <p>In this silent example, try stopping right at zero. The line is still turning as the note arrives.</p>
+  <h2 id="six-hundred">Two notes worked beautifully.</h2>
+  <p>Then I tried six hundred. My frame rate dropped to single digits.</p>
+  <p>I’d written the whole loop by hand in Python. Every frame, I went through the entire list of tap notes. For each one still waiting to appear, I built a brand-new <code>Note</code> object just to ask it, “Is it time yet?”</p>
+  <p>Too early? Throw it away. Build it again next frame.</p>
+  <p>Meanwhile, the long notes had disappeared. When I got them back, my score went up every single frame. That weekend I wrote a tribute to anyone brave enough to refactor their code.</p>
+  <div class="refs"><a href="https://github.com/SkyLiu101/philine">Philine on GitHub</a><a href="https://github.com/SkyLiu101/philine/blob/main/src/game.py#L285-L295">The infamous loop</a><a href="https://mp.weixin.qq.com/s/7EE1jq0aIDNmP24PE3bvKw" hreflang="zh">My debugging diary · 中文</a></div>
+</div>
+</main><footer class="wrap"><a href="../projects/#philine">← Projects</a><a href="#top">Back to top ↑</a></footer></body></html>

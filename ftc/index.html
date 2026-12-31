@@ -1,168 +1,237 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FTC Team 19600 — Sky Liu</title>
-<meta name="description" content="Sky Liu’s work over three seasons with FIRST Tech Challenge Team 19600, including autonomous navigation, computer vision, intake design, motion prediction, controls and hardware testing.">
-<link rel="canonical" href="https://skyitl.github.io/ftc/">
-<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../notes.css">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>FTC 19600 — Sky Liu</title><link href="https://skyitl.github.io/ftc/" rel="canonical"/>
+<link href="../assets/mark.svg" rel="icon"/><link href="../notes.css" rel="stylesheet"/><link href="../style.css?v=musings1" rel="stylesheet"/><script defer="" src="../aim.js"></script><link href="../navigation.css?v=d565bb186d" rel="stylesheet"/><script defer="" src="../navigation.js?v=e15567c13e"></script><script defer="" src="stop.js"></script><link href="../fieldwork.css?v=3a36e4f657" rel="stylesheet"/><script defer="" src="../fieldwork.js?v=0e84471367"></script><link href="../engineering.css?v=c48c8c57f67f" rel="stylesheet"/><script defer="" src="../chapters.js?v=f19cfbf70e66"></script><script defer="" src="experiments.js?v=2b8297853370"></script>
 <style>
-.notebook .paper{width:min(88%,920px);padding-top:clamp(32px,5vw,68px)}
-.season-cover{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:3%;padding-bottom:38px}
-.season-cover img{width:100%;height:auto;filter:drop-shadow(0 14px 12px #123e791c)}
-.season-cover .lede{font-size:clamp(19px,2vw,23px)}
-.paper section{display:grid;grid-template-columns:170px 1fr;gap:2.6%}
-.paper section .eyebrow{margin:6px 0 0}
-.paper .eyebrow span{display:block;color:var(--muted);font-size:14px;margin-top:3px}
-.paper .refs a{display:inline-block}
-.paper .contents{list-style:none;padding:0;margin:0 0 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px 22px}
-.paper .contents a{font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 0;min-height:44px}
-.paper .contents a::after{content:"↓";opacity:.75}
-@media(max-width:750px){
- .paper .contents{grid-template-columns:repeat(2,1fr);gap:0 16px}
- .paper section{display:block}
- .paper section .eyebrow{margin:0 0 10px}
- .paper .eyebrow span{display:inline;margin-left:10px}
- .season-cover{grid-template-columns:1.4fr 1fr}
-}
-@media(max-width:560px){
- .paper .contents{margin-bottom:20px}
- .paper .contents a{font-size:15px}
- .season-cover{display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
- .season-cover img{width:min(60%,205px)}
-}
-</style>
-</head>
-<body class="notebook" id="top">
+figure.practice>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:304px;margin-inline:auto}
+figure.practice>div img{display:block;width:100%;max-width:148px;max-height:102px;object-fit:cover}
+.ftc.engineering .paper figure.practice>div{margin-inline:0}
+</style></head>
+<body class="notebook ftc engineering" id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header>
- <nav class="wrap" aria-label="Main">
-  <a class="brand" href="../" aria-label="Sky Liu home"><img src="../assets/mark.svg" width="31" height="31" alt=""><span>Sky Liu</span></a>
-  <a href="../#projects">Projects</a>
-  <a href="../#writing">Writing</a>
-  <a href="https://github.com/SkyITL">GitHub</a>
- </nav>
-</header>
-<main id="main" class="paper">
- <div class="season-cover">
-  <div>
-   <p class="eyebrow">FIRST Tech Challenge · Shanghai</p>
-   <h1>Team 19600</h1>
-   <p class="lede">Over three seasons, I’ve written our autonomous routines and driver controls, built an encoder rig and prototyped launcher parts. As lead programmer, I also trained three teammates to diagnose missed shots.</p>
-   <div class="refs"><a href="../#robotics">Try the aiming simulator →</a></div>
-  </div>
-  <img src="../assets/intake.webp" width="1300" height="1215" alt="A rendering of our intake showing the blue rollers that pull balls into the robot.">
- </div>
- <ul class="contents" aria-label="My work on Team 19600">
-  <li><a href="#navigation">Path tracking</a></li>
-  <li><a href="#vision">Object detection</a></li>
-  <li><a href="#intake">Intake jams</a></li>
-  <li><a href="#aiming">Moving shots</a></li>
-  <li><a href="#launchers">Launcher design</a></li>
-  <li><a href="#feedback">Flywheel control</a></li>
-  <li><a href="#timing">Motor tests</a></li>
-  <li><a href="#uncertainty">Prediction and error</a></li>
-  <li><a href="#mentoring">Training teammates</a></li>
- </ul>
- <section id="navigation">
-  <p class="eyebrow">Navigation <span>Pedro Pathing</span></p>
-  <div>
-   <h2>Finding the nearest point on a curve</h2>
-   <p>To steer back onto a planned route, our robot repeatedly finds the closest point on the curve. In the few milliseconds between updates, the robot usually moves very little. The last answer gives us a useful starting point.</p>
-   <p>Working with Pedro Pathing developers, I proposed using a local Taylor approximation around the previous value of the curve parameter. In our tests, that sped up the nearest-point calculation roughly twentyfold.</p>
-   <p>Tracking the robot’s actual position posed a separate problem. When our shots started missing in the same direction late in matches, I proposed correcting accumulated drift with a camera reading whenever we stopped long enough for a fresh frame.</p>
-   <div class="refs"><a href="../control/#position">Choosing a camera for position corrections →</a></div>
-  </div>
- </section>
- <section id="vision">
-  <p class="eyebrow">2024–25 <span>Into the Deep</span></p>
-  <div>
-   <h2>Finding game pieces</h2>
-   <p>I trained a vision model to recognize red, blue and yellow game pieces and wrote autonomous routines to collect them. Our alliance won Run for the Robots in Kentucky, where Team 19600 also earned the Secretariat Division Control Award.</p>
-   <p>After Brazil’s Team 23504 asked how we trained the detector, I published a notebook with 17 labeled images so other teams could try it. Our model processed eight frames a second. I then experimented with a smaller network for a camera looking for just one shape.</p>
-   <div class="refs">
-    <a href="../vision/">Training and calibration →</a>
-    <a href="../vision/#smaller">Smaller detector →</a>
-    <a href="https://github.com/SkyITL/FTC-Object-Detection-Tutorial">Training notebook</a>
-   </div>
-   <p class="fine">FIRST results · <a href="https://ftc-events.firstinspires.org/2024/FPERR/awards">Winning Alliance</a> · <a href="https://ftc-events.firstinspires.org/2024/FPERRSEC/awards">Division Control Award</a></p>
-  </div>
- </section>
- <section id="intake">
-  <p class="eyebrow">Intake <span>Two seasons</span></p>
-  <div>
-   <h2>Two ways to free a stuck ball</h2>
-   <p>Our driver discovered that pulsing the intake could dislodge a ball. I added 50-millisecond pauses to the automatic sequence. In my informal trials, the intake went from jamming about six times in ten attempts to once in twenty.</p>
-   <p>The following season, our robot kept losing power. I wrote a current-monitoring test and found two places where a larger ball jammed the intake. With the motor stalled, current reached eight amps. A teammate replaced the rigid floor with rubber bands so the ball could push downward as it passed. Peak current dropped to five amps, and the shutdowns stopped.</p>
-   <div class="refs"><a href="https://mp.weixin.qq.com/s/R9ScVoJhcoG_1jeAkH8oRw" hreflang="zh">My original intake tests in Chinese</a></div>
-  </div>
- </section>
- <section id="aiming">
-  <p class="eyebrow">2025–26 <span>DECODE</span></p>
-  <div>
-   <h2>Scoring on the move</h2>
-   <p>I developed the aiming algorithm that made us China’s first FTC team to score on the move in DECODE. I calculated how far the robot’s motion would carry a ball during its flight, then shifted our aim in the opposite direction.</p>
-   <p>We spent two months calibrating the launcher. Before nationals, I shared our method and the conditions under which it lost accuracy. I later found a problem with the calculation itself. Adjusting the launcher to change horizontal speed could also change the ball’s time in the air.</p>
-   <div class="refs">
-    <a href="../control/">How I calculated and tested our aim →</a>
-    <a href="https://mp.weixin.qq.com/s/mv4ogIyT3ojhDU6DUsz63A" hreflang="zh">Team guide in Chinese</a>
-   </div>
-  </div>
- </section>
- <section id="launchers">
-  <p class="eyebrow">2026–27 <span>Current season</span></p>
-  <div>
-   <h2>One intake, two ball sizes</h2>
-   <p>Our competition robot used a separate turret for each ball size. I spent eight hours on the first day of testing working through assembly problems, including loose hardware and play in the smaller turret. I rewrote the controls for both turrets, tuned the autonomous routine and adjusted the larger launcher’s motor power as battery voltage fell. We won the Hangzhou qualifier with Team 19859.</p>
-   <p>After Hangzhou, I tried to replace both turrets with one lighter launcher. I designed, 3D-printed and tested bearing guides that let the flywheel slide back for a larger ball. Some balls spun in place. Reviewing the video, I suspected the balls’ stiffness was affecting both the wheel’s travel and the pressure on the ball. We kept the prototype off the competition robot.</p>
-   <div class="refs">
-    <a href="https://ftc-events.firstinspires.org/2026/CNHAQ1/awards">Hangzhou results</a>
-   </div>
-  </div>
- </section>
- <section id="feedback">
-  <p class="eyebrow">Feedback control <span>Flywheel speed</span></p>
-  <div>
-   <h2>Should the next shot get more power?</h2>
-   <p>Two things can slow a flywheel down. Launching a ball takes energy out of the wheel for a moment. As the battery drains, the same motor command can keep producing too little power.</p>
-   <p>I programmed the controller to correct the speed after each shot. To decide when to change the baseline power setting, I looked for a persistent error over ten consecutive readings while the robot was moving slowly.</p>
-   <div class="refs"><a href="../control/#flywheel">How the controller handles repeated shots →</a></div>
-  </div>
- </section>
- <section id="timing">
-  <p class="eyebrow">Hardware tests <span>Motors and servos</span></p>
-  <div>
-   <h2>When does a motor start to respond?</h2>
-   <p>I took apart an encoder wheel and coupled it to a motor, then a servo, using a hex shaft. I timed the interval between each command and the first change in the encoder reading. In this unloaded setup, I measured about 38 milliseconds for the motor and just over 60 for the servo.</p>
-   <p>On the robot, I logged flywheel speed while cutting power to a spinning wheel. It began slowing almost immediately. Reaching the lower speed needed for a shot could still take 300 milliseconds. That distinction mattered when I tested whether predicting a stop would let us shoot accurately through it.</p>
-   <div class="refs"><a href="../motion/#flywheel">How I tested the delay →</a></div>
-  </div>
- </section>
- <section id="uncertainty">
-  <p class="eyebrow">In progress <span>Motion control</span></p>
-  <div>
-   <h2>What if the driver brakes?</h2>
-   <p>My neural network nearly halved the error in our velocity forecast 120 milliseconds ahead. In simulation, using that forecast nearly doubled the error in how far the ball traveled. The flywheel can take 300 milliseconds to slow down enough.</p>
-   <p>I’m estimating how much of the goal’s opening we need to allow for position error and the spread of our shots. The remaining space tells me how far short of center I can aim to give us room to overshoot when the driver brakes.</p>
-   <div class="refs">
-    <a href="../motion/">Compare four prediction intervals →</a>
-    <a href="../control/#braking">Allowing for braking error →</a>
-   </div>
-  </div>
- </section>
- <section id="mentoring">
-  <p class="eyebrow">Team training <span>Hangzhou</span></p>
-  <div>
-   <h2>Teaching three programmers to diagnose a miss</h2>
-   <p>To explain the shooting algorithm, I broke it down by what could go wrong. Did we know our location? Could we hit the shot at rest? Had we accounted for our motion? Did the flywheel reach the requested speed?</p>
-   <p>I encouraged the three new programmers to explain how we’d solved each problem. The next day, they presented the algorithm themselves.</p>
-   <div class="refs"><a href="../control/#calibration">The four steps we worked through →</a></div>
-  </div>
- </section>
-</main>
-<footer class="wrap"><span>© 2026 Sky Liu</span><a href="#top">Back to top ↑</a></footer>
-</body>
-</html>
+<header class="site-header"><nav aria-label="Main" class="wrap"><a aria-label="Sky Liu, home" class="brand" href="../"><img alt="" height="34" src="../assets/sky.webp" width="34"/>Sky Liu</a><a aria-current="true" href="../projects/">Projects</a><a href="../writing/">Writing</a><a href="../about/">About</a><a href="https://github.com/SkyITL">GitHub ↗</a></nav></header><div class="wayfinding"><div class="location-bar">
+<div aria-label="Breadcrumb" class="trail" role="navigation">
+<a aria-label="Home" class="home-link" href="../"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M3 10 12 2.5 21 10v10a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"></path></svg></a>
+<a href="../projects/#robotics">Projects</a><span aria-current="page" title="FTC 19600">FTC 19600</span></div></div><aside aria-label="FTC index" class="chapters"><details><summary><span>On this page</span><b>Index</b></summary><div class="toc"><h3>Moving shots</h3><a href="#steady">01 · Steady speed</a><a href="#braking">02 · Sudden stop</a><a href="#budget">Uncertainty lab</a><a href="#forecast">Forecast test</a><a href="#notebook">My notebook</a><h3>Hardware</h3><a href="#intake">Rubber-band intake</a><h3>Three seasons</h3><a href="#seasons">Team 19600</a><a href="#navigation">Path tracking</a><a href="#reactive">Reactive autonomy</a><a href="#vision">Computer vision</a><a href="#aiming">DECODE aiming</a><a href="#launchers">Two turrets</a><a href="#feedback">Power &amp; feedback</a><a href="#timing">Motor tests</a><a href="#uncertainty">Braking research</a><a href="#mentoring">Mentoring</a><a href="#ai">Our AI rules</a><p>Related pages</p><a href="../control/">Shooter design →</a><a href="../motion/">Motion prediction →</a><a href="../vision/">Object detection →</a><p>External links ↗</p><a href="https://mp.weixin.qq.com/s/R9ScVoJhcoG_1jeAkH8oRw">My original intake tests in Chinese ↗</a><a href="https://github.com/SkyITL/FTC-Object-Detection-Tutorial">Training notebook ↗</a><a href="https://ftc-events.firstinspires.org/2024/FPERR/awards">Winning Alliance ↗</a><a href="https://ftc-events.firstinspires.org/2024/FPERRSEC/awards">Division Control Award ↗</a><a href="https://mp.weixin.qq.com/s/mv4ogIyT3ojhDU6DUsz63A">Team guide in Chinese ↗</a><a href="https://ftc-events.firstinspires.org/2026/CNHAQ1/awards">Hangzhou results ↗</a></div></details></aside></div>
+<main class="paper" id="main"><div class="reveal" id="steady"><div class="intro"><p class="eyebrow">FTC 19600  ·  01  /  Steady speed</p><h1>Can we score without stopping?</h1><p class="lede">Our driver wants to collect the next ball while shooting this one. At 40 inches a second, the robot carries the ball 20 inches right in half a second. My code aims 20 inches left.</p><a class="nextlab" href="#braking">02  ·  What if we stop? ↓</a></div><div class="demo aim">
+<div class="field"><svg aria-label="Top view showing the aim point, the goal and the landing point" role="img" viewbox="40 0 400 225">
+<defs><pattern height="18" id="dots" patternunits="userSpaceOnUse" width="18"><circle cx="3" cy="3" fill="#c4d4e9" r="1"></circle></pattern></defs>
+<rect fill="url(#dots)" height="225" width="400" x="40"></rect>
+<rect fill="#1f2634" height="19" rx="7" width="70" x="205" y="23"></rect>
+<text text-anchor="middle" x="240" y="16">Goal</text>
+<line id="aim-line" stroke="#69778c" stroke-dasharray="6 5" stroke-width="2" x1="240" x2="240" y1="184" y2="33"></line>
+<line id="shot-line" stroke="#0066ef" stroke-width="3" x1="240" x2="340" y1="184" y2="33"></line>
+<circle cx="240" cy="33" fill="none" id="target-pip" r="9" stroke="#68778c" stroke-width="2"></circle>
+<circle cx="340" cy="33" fill="#0b79fd" id="shot-pip" r="6.5" stroke="#fff" stroke-width="2"></circle>
+<g id="chassis"><g transform="translate(240 187)"><rect fill="#20232c" height="48" rx="9" width="60" x="-30" y="-24"></rect>
+<g id="turret"><rect fill="#348cff" height="37" rx="4" width="12" x="-6" y="-35"></rect><circle fill="#1f73ff" r="15" stroke="white" stroke-width="2"></circle><circle fill="#c0eaff" r="6"></circle></g>
+</g>
+</g><circle cx="240" cy="184" fill="#0863ee" id="ball" r="8" stroke="white" stroke-width="2" visibility="hidden"></circle></svg><div class="key"><span>Aim point</span><span>Landing point</span></div></div>
+<label for="speed">Sideways speed <output for="speed" id="speed-value">40 in/s right</output></label>
+<input id="speed" max="60" min="-60" step="2" type="range" value="40"/>
+<div class="controls"><label class="switch"><input id="compensate" type="checkbox"/> Compensate for motion</label><button class="fire">Shoot · 0.5 s</button></div>
+<p aria-live="polite" class="note" id="aim-note"></p>
+</div></div>
+<figure class="notebook-shots practice" id="first-run"><div><a aria-label="Watch our first moving shots, 55 seconds" class="play-still" data-run="" href="first-run.mp4">
+<img alt="Our first recording of the robot shooting on the move" decoding="async" height="960" loading="lazy" src="first-run.webp" width="480"/></a><a href="notes.webp"><img alt="Handwritten moving-shot calculation with the target shifted by velocity times flight time" decoding="async" loading="lazy" src="notes.webp"/></a></div><figcaption><strong>Our first moving shots · 2025</strong>
+<span>Every shot in this clip went in.</span><a href="#notebook">Browse all five sketches ↓</a></figcaption></figure><section id="braking"><p class="eyebrow">02  /  Sudden stop · In development</p>
+<h2>Room to <em>brake.</em></h2>
+<p class="context">I shift the target in the direction we’re driving. If we stop, the ball has room to drift back.</p>
+<div class="stop-demo">
+<div aria-label="Motion at release" class="switch-stop" role="group"><button aria-pressed="false" type="button">Keep moving</button><button aria-pressed="true" type="button">Brake at release</button></div>
+<div class="lanes"><div class="lane"><h3>Aim for center</h3>
+<svg aria-hidden="true" viewbox="0 0 260 200">
+<path d="M130 10V175" stroke="#8495ae" stroke-dasharray="3 6"></path>
+<rect fill="#163d36" height="26" rx="7" stroke="#6cddbc" width="100" x="80" y="17"></rect>
+<path d="M80 11v38M180 11v38" stroke="#80e6c4" stroke-width="2"></path>
+<path class="cruise" d="M130 168L130 30" stroke="#74cfff" stroke-dasharray="5 5" stroke-width="3"></path>
+<path class="halt" d="M130 168L50 30" stroke="#ffb368" stroke-width="3"></path>
+<circle class="rolling" cx="130" cy="30" fill="#0b1524" r="8" stroke="#74cfff" stroke-width="3"></circle>
+<circle class="stopped" cx="50" cy="30" fill="#ffb368" r="7"></circle>
+<g transform="translate(130 168)">
+<rect fill="#172943" height="38" rx="7" stroke="#85bfff" width="48" x="-24" y="-19"></rect>
+<path d="M-24 -12v9m0 6v9M24 -12v9m0 6v9" stroke="#bccce3" stroke-width="5"></path>
+<g class="barrel" transform="rotate(-30)"><rect fill="#68adff" height="30" rx="4" width="10" x="-5" y="-30"></rect></g>
+<circle fill="#276ed1" r="12" stroke="#d5e9ff" stroke-width="2"></circle><circle fill="#bce2ff" r="5"></circle>
+</g></svg><strong>6 in outside</strong></div><div class="lane"><h3>Shift the target</h3>
+<svg aria-hidden="true" viewbox="0 0 260 200">
+<path d="M130 10V175" stroke="#8495ae" stroke-dasharray="3 6"></path>
+<rect fill="#163d36" height="26" rx="7" stroke="#6cddbc" width="100" x="80" y="17"></rect>
+<path d="M80 11v38M180 11v38" stroke="#80e6c4" stroke-width="2"></path>
+<path class="cruise" d="M130 168L170 30" stroke="#74cfff" stroke-dasharray="5 5" stroke-width="3"></path>
+<path class="halt" d="M130 168L90 30" stroke="#ffb368" stroke-width="3"></path>
+<circle class="rolling" cx="170" cy="30" fill="#0b1524" r="8" stroke="#74cfff" stroke-width="3"></circle>
+<circle class="stopped" cx="90" cy="30" fill="#ffb368" r="7"></circle>
+<g transform="translate(130 168)">
+<rect fill="#172943" height="38" rx="7" stroke="#85bfff" width="48" x="-24" y="-19"></rect>
+<path d="M-24 -12v9m0 6v9M24 -12v9m0 6v9" stroke="#bccce3" stroke-width="5"></path>
+<g class="barrel" transform="rotate(-16)"><rect fill="#68adff" height="30" rx="4" width="10" x="-5" y="-30"></rect></g>
+<circle fill="#276ed1" r="12" stroke="#d5e9ff" stroke-width="2"></circle><circle fill="#bce2ff" r="5"></circle>
+</g></svg><strong>2 in inside</strong></div></div>
+<div class="stop-key"><span>○ Moving</span><span>● Stopped</span><span>Goal ±10 in</span></div>
+<label for="brake-speed">Speed before release <output for="brake-speed" id="before-speed">32 in/s right</output></label>
+<input id="brake-speed" max="48" min="-48" step="4" type="range" value="32"/>
+<p aria-live="polite" id="stop-copy">At 32 in/s, a stop takes away 16 inches of travel. Shifting the target 8 inches right leaves both landings inside the goal.</p>
+</div>
+<p class="fine">Illustration · Half a second in flight. I split the distance between the two landings and limit the offset to the goal edge. When we back away, I aim short to allow for overshoot.</p><figure class="archive aim-board"><div><a aria-label="Wilson and I at the whiteboard with field coordinates and two paths from the robot to the goal" href="aim-board.webp"><template><img alt="Wilson and I at the whiteboard with field coordinates and two paths from the robot to the goal" decoding="async" height="960" loading="lazy" src="aim-board.webp" width="1280"/></template><noscript><img alt="Wilson and I at the whiteboard with field coordinates and two paths from the robot to the goal" decoding="async" height="960" loading="lazy" src="aim-board.webp" width="1280"/></noscript></a><a aria-label="A laugh in front of the same whiteboard, still covered in calculations" href="aim-break.webp"><template><img alt="A laugh in front of the same whiteboard, still covered in calculations" decoding="async" height="616" loading="lazy" src="aim-break.webp" width="820"/></template><noscript><img alt="A laugh in front of the same whiteboard, still covered in calculations" decoding="async" height="616" loading="lazy" src="aim-break.webp" width="820"/></noscript></a></div><figcaption>Wilson and I worked out the equation for switching aim points on this whiteboard. How far could we shift our aim and still score if the driver kept moving?</figcaption></figure></section>
+<section id="budget"><details class="chapter-fold"><summary>Explore the uncertainty lab</summary>
+
+
+<p>What happens when the speed reading is a little off? Try both targets, then change the error bounds or loop time. The ghosts show the two extreme shots.</p>
+<form class="bench" id="bounds">
+<div class="selectors"><label>Motion<select name="axis"><option value="1">Moving right</option><option value="-1">Moving left</option><option value="back">Backing away</option></select></label>
+<label>Target<select name="rule"><option value="center">Center</option><option value="auto">Reserve room</option><option value="manual">Set by hand</option></select></label></div>
+<div class="workbench">
+<div class="scene">
+<svg aria-label="Two extreme trajectories from robot release to the usable goal window" id="envelope" role="img" viewbox="0 0 360 320"></svg>
+<div class="legend2"><span>● Braking</span><span>● Steady</span><span>◇ Intended</span></div>
+<div id="verdict" role="status"></div>
+</div>
+<div class="sliders">
+<div id="ranges"></div>
+<button type="reset">Reset example</button>
+</div></div>
+<div id="timeline"></div><p id="loss"></p><div id="cases"></div>
+</form>
+<noscript>At 40 inches per second, losing all sideways speed with the old correction still applied moves a half-second shot 20 inches left, even before accounting for position error.</noscript>
+<p class="fine">One axis at a time. Height in the graphic tracks progress from release to arrival. Horizontal position shows error relative to a centered shot. The opening is the usable interval for the ball’s center. The shaded area connects the two extreme paths. The example assumes a 0.50 s flight and a 60 in range.</p>
+<details class="math"><summary>How the two extremes are calculated</summary>
+<p>I project the last position forward at the measured speed. At constant speed, that removes the nominal travel during the wait. A brake can spoil both that position estimate and the velocity I used to aim.</p>
+<p>Let <i>h</i> be the time from the sample to release, <i>v</i> the signed chassis speed, and <i>q</i> the smaller of <i>h</i> and the time to stop. For uniform braking, lost speed <i>D = vq / stop time</i>. Lost travel <i>L = D(h − q/2)</i>. For steady travel both are zero.</p>
+<p>At release the position error is <strong>p + sh − L</strong>. Here <i>p</i> is the initial position error and <i>s</i> is a persistent velocity error. With offset <i>b</i>, nominal flight time <i>T</i>, range along this axis <i>R</i> and launcher error <i>u</i>, the ball’s ground speed is <strong>(R + b)/T + s + u − D</strong>. Multiply by actual flight time, add the release error and subtract <i>R</i>. For lateral motion <i>R</i> is zero.</p>
+<p>The diagram checks both ends of every error interval for each motion. Each ghost shows the outward extreme for that motion. The margin uses every combination. “Reserve room” balances the two outer limits, capped at the goal edge. This is one way to illustrate my rule. I haven’t calibrated that offset on the competition robot.</p>
+<p>The command stays fixed until release. The speed error is an additive residual on both motion profiles. I vary horizontal launch speed and flight time independently to stress the boundaries. A real hood adjustment can change both. No drag, spin, bounce or hit probability is modeled.</p></details>
+<details class="math"><summary>Loop time, signal delay and release</summary>
+<p>A brake just after a sample can go unnoticed for nearly a full loop. The example uses one full interval, then adds only the extra signal and feed delays after it. If the brake happens just before a reading, try setting the loop contribution to zero.</p>
+<p>In one drivetrain test I found 26,800 gaps between successive loop starts. The median was <strong>18.4 ms</strong> and the 95th percentile was <strong>31.1 ms</strong>. Those are loop intervals in that run. A sensor refresh, a forecast horizon and the time for the flywheel to settle measure different things.</p>
+<p>After release, a new reading can’t change this shot. I keep the wheel’s possible 300 ms slowdown out of the delay sum. Its effect belongs in the launch speed that’s still wrong when the ball leaves.</p></details>
+<details class="math"><summary>What went into our Foshan error table?</summary>
+<p>Our DECODE notebook grouped error by source. These are estimates relative to shooting distance from printed page 14. The two columns show the estimates before and after the proposed changes.</p>
+<table><thead><tr><th>Source</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><th>Launch compensation</th><td>15%</td><td>5%</td></tr><tr><th>Turret angle</th><td>4%</td><td>1%</td></tr><tr><th>Air resistance</th><td>3%</td><td>1.5%</td></tr><tr><th>Power mapping</th><td>5%</td><td>2%</td></tr>
+<tr><th>Odometry drift</th><td>2–15%</td><td>N/A</td></tr><tr><th>Camera correction</th><td>3%</td><td>2%</td></tr><tr><th>Velocity</th><td>&lt;1%</td><td>&lt;0.5%</td></tr><tr><th>Flight time</th><td>8%</td><td>3%</td></tr><tr><th>Release</th><td>&lt;0.5%</td><td>&lt;0.3%</td></tr><tr><th>Signal</th><td>&lt;0.1%</td><td>&lt;0.1%</td></tr><tr><th>Main loop</th><td>&lt;0.1%</td><td>&lt;0.1%</td></tr>
+</tbody></table>
+<p>These percentages aren’t milliseconds or independent odds of missing. A camera correction can replace some accumulated drift. I use one residual position error, and one horizontal launch error for effects such as angle and wheel speed. I calculate the path and landing from those inputs so I don’t count the same miss twice.</p></details>
+</details></section>
+<section id="forecast"><div><h2>Why did a better forecast make us miss by more?</h2><p>I predicted the robot’s speed 120 ms ahead. The forecast got much closer, but in simulation the ball landed farther from where I wanted it.</p><div class="pair"><div><b>−50%</b>Velocity error</div><div><b>+92%</b>Simulated range error</div></div>
+
+
+<p>The flywheel started slowing almost immediately. Getting to the speed I needed could still take 300 ms. That’s why I started looking for room inside the goal.</p>
+
+<details class="math"><summary>See the 120 ms measurements</summary><table><caption>Root mean square error · lower is better</caption><thead><tr><th>Measurement</th><th>Steady speed</th><th>Forecast</th></tr></thead><tbody><tr><th>Velocity (in/s)</th><td>9.2561</td><td>4.6600</td></tr><tr><th>Simulated range (in)</th><td>1.7046</td><td>3.2790</td></tr></tbody></table><p>Even at 30 ms, simulated range error rose from 1.7046 to 1.7600 inches.</p></details><div class="refs"><a href="../motion/">Compare all four forecasts →</a><a href="../control/">Shooter calibration →</a></div></div></section><section id="notebook"><p class="eyebrow">DECODE · Foshan</p><h2>My shooting notebook.</h2>
+<div class="reader"><a aria-label="Open larger notebook photo" class="sheet" href="notes.webp"><img alt="A tilted robot and my formula for subtracting velocity times flight time from the target position" decoding="async" loading="lazy" src="notes.webp"/></a>
+<div class="leaf"><div aria-atomic="true" aria-live="polite"><small>Foshan · p. 13</small><h3>The offset</h3><p>The ball keeps moving sideways with the robot. I wrote down how far to shift the target back.</p></div>
+<div aria-label="Notebook photos" class="leaves" role="group"><a aria-current="true" aria-label="1 of 5. The offset" data-alt="A tilted robot and my formula for subtracting velocity times flight time from the target position" data-copy="The ball keeps moving sideways with the robot. I wrote down how far to shift the target back." data-page="13" data-title="The offset" href="notes.webp">01</a><a aria-current="false" aria-label="2 of 5. How long in the air?" data-alt="Repeated distance and time estimates with a question mark beside the 0.1 m stopping rule" data-copy="Changing the aim changes the distance. That changes flight time, which changes the aim again. Would two estimates within 10 cm be close enough?" data-page="13" data-title="How long in the air?" href="iteration.webp">02</a><a aria-current="false" aria-label="3 of 5. Where does it land?" data-alt="Pairs of arcs drawn above a moving chassis with and without velocity correction" data-copy="I drew the shot three times. First with the robot still, then moving without compensation, then with my velocity correction." data-page="14" data-title="Where does it land?" href="arcs.webp">03</a><a aria-current="false" aria-label="4 of 5. Across the field" data-alt="Two overhead field sketches with successive robot positions on a curved path" data-copy="Here I switched to a top view to sketch where the robot would be along a turn." data-page="14" data-title="Across the field" href="positions.webp">04</a><a aria-current="false" aria-label="5 of 5. Two ways to aim" data-alt="Handwritten comparisons labeled Original and proportional with dashed sight lines" data-copy="I put the original and proportional versions side by side to compare their lines of aim." data-page="14" data-title="Two ways to aim" href="proportional.webp">05</a></div></div></div></section>
+<section id="intake">
+<p class="eyebrow">Intake  · <span>Two seasons</span></p>
+<div>
+<h2>What if the floor could move?</h2><p>Our robot kept shutting down. My current test traced the problem to a large ball wedged under the roller. Zak replaced the rigid floor with rubber bands. The ball pushed down, rolled through, and the shutdowns stopped.</p><div class="intake-lab">
+
+<p>Change the ball size and watch the gap under each roller.</p>
+<svg aria-label="Side-by-side cutaways of the rigid floor and flexible rubber bands" id="cutaway" role="img" viewbox="0 0 540 235"></svg>
+<label for="size">Ball size <output for="size" id="fit">Larger</output></label>
+<input aria-label="Relative ball size" id="size" max="100" min="0" type="range" value="85"/>
+<p aria-live="polite" id="clearance"></p>
+</div>
+<p class="fine">Illustrative side view · Peak intake current measured on the robot.</p>
+<div class="pair"><div><b>~8 A</b>Rigid floor</div><div><b>~5 A</b>Rubber bands</div></div>
+
+
+
+
+</div>
+<details class="chapter-fold"><summary>Earlier intake tests and the original assembly</summary><p>Our driver discovered that pulsing the intake could dislodge a ball. I added 50-millisecond pauses to the automatic sequence. In my informal trials, the intake went from jamming about six times in ten attempts to once in twenty.</p><div class="refs"><a aria-label="My original intake tests in Chinese (external site)" class="outbound" href="https://mp.weixin.qq.com/s/R9ScVoJhcoG_1jeAkH8oRw" hreflang="zh">My original intake tests in Chinese</a></div><figure><img alt="The intake assembly with its original rigid floor" loading="lazy" src="../assets/intake.webp"/><figcaption>Our intake before Zak replaced the rigid floor.</figcaption></figure></details></section><div class="seasons-heading"><h2 id="seasons">Three seasons with Team 19600</h2></div><p class="lede">As lead programmer, I wrote autonomous routines and driver controls. I also taught three new teammates how to track down a missed shot.</p><figure class="archive workshop"><div><a href="workshop.webp"><img alt="Two teammates leaning over the robot at a workbench covered in tools and spare parts" decoding="async" height="675" loading="lazy" sizes="(max-width: 650px) 89vw, 820px" src="workshop.webp" srcset="workshop-small.webp 660w, workshop.webp 1200w" width="1200"/></a></div><figcaption>Team 19600 · At the workbench during DECODE.</figcaption></figure><section class="brief-note" id="navigation"><details class="chapter-fold"><summary>Finding the nearest point on a curve</summary>
+
+<div>
+
+<p>To steer back onto a planned route, our robot repeatedly finds the closest point on the curve. In the few milliseconds between updates, the robot usually moves very little. The last answer gives us a useful starting point.</p>
+<p>Working with Pedro Pathing developers, I proposed using a local Taylor approximation around the previous value of the curve parameter. In our tests, that sped up the nearest-point calculation roughly twentyfold.</p>
+<p>Tracking the robot’s actual position posed a separate problem. When our shots started missing in the same direction late in matches, I proposed correcting accumulated drift with a camera reading whenever we stopped long enough for a fresh frame.</p>
+<figure class="archive sensor"><div><a href="pinpoint.webp"><img alt="A goBILDA Pinpoint odometry computer with its wiring and mounting hardware" decoding="async" height="599" loading="lazy" src="pinpoint.webp" width="599"/></a></div><figcaption>Into the Deep · Pinpoint combined two wheel encoders with an inertial sensor to estimate our position.</figcaption></figure><figure class="archive plots"><div><a href="velocity.webp"><img alt="Measured and target velocities nearly overlap through two reversals" decoding="async" height="634" loading="lazy" src="velocity.webp" width="723"/></a><a href="path.webp"><img alt="A curved route and control points in the Pedro Pathing visualizer" decoding="async" height="296" loading="lazy" src="path.webp" width="327"/></a></div><figcaption>Two seasons of path tracking. In our Into the Deep Road Runner test, measured speed in red closely followed the green target. The 2026–27 simulator shows how we planned a turn before driving it.</figcaption></figure><div class="refs"><a href="../control/#position">Choosing a camera for position corrections →</a></div>
+</div>
+</details></section><section class="brief-note" id="reactive">
+<details class="chapter-fold"><summary>What if we get bumped mid-turn?</summary><div>
+<p class="eyebrow">Pedro Pathing · Proposed redesign</p>
+<p>I want our autonomous routine to react to what’s happening on the field. If another robot knocks us sideways, should we still fire just because the next action in the queue is “shoot”?</p>
+<div class="auto-plans">
+<figure><a class="photo-link" data-photo="" href="path-queue-1120.webp">
+<img alt="Path queue leading into a loop that follows the route, corrects errors and checks conditions for an action." decoding="async" height="1046" loading="lazy" src="path-queue-480.webp" width="1120"/></a>
+<figcaption><strong>Follow the queue.</strong> My first sketch starts with a list of paths. On each pass through the loop, the robot corrects its course and checks which actions are ready.</figcaption></figure>
+<figure><a class="photo-link" data-photo="" href="loop-1120.webp">
+<img alt="Position, velocity, acceleration and the goal feed a loop with a collision interrupt, Bézier path and motor power." decoding="async" height="1046" loading="lazy" src="loop-480.webp" width="1120"/></a>
+<figcaption><strong>Interrupt the path.</strong> In my proposed rewrite, a collision could interrupt the current path. The next loop would use our position, velocity, acceleration and goal to update the curve and motor power.</figcaption></figure>
+</div></div></details></section><section class="brief-note" id="vision"><details class="chapter-fold"><summary>Finding game pieces</summary>
+
+<div>
+
+<p>I trained a vision model to recognize red, blue and yellow game pieces and wrote autonomous routines to collect them. Our alliance won Run for the Robots in Kentucky, where Team 19600 also earned the Secretariat Division Control Award.</p>
+<p>After Brazil’s Team 23504 asked how we trained the detector, I published a notebook with 17 labeled images so other teams could try it. Our model processed eight frames a second. I then experimented with a smaller network for a camera looking for just one shape.</p>
+<figure class="archive opencv"><div><a href="masks.webp"><img alt="Four OpenCV views of overlapping game pieces, showing color filtering, erosion and estimated orientations" decoding="async" height="792" loading="lazy" src="masks.webp" width="1000"/></a></div><figcaption>Into the Deep · In an earlier OpenCV test, we shrank the colored regions until touching pieces separated. The longest edge helped us decide how to turn the gripper.</figcaption></figure><div class="refs">
+<a href="../vision/">Training and calibration →</a>
+<a href="../vision/#smaller">Smaller detector →</a>
+<a aria-label="Training notebook (external site)" class="outbound" href="https://github.com/SkyITL/FTC-Object-Detection-Tutorial">Training notebook</a>
+</div>
+<p class="fine">FIRST results · <a aria-label="Winning Alliance (external site)" class="outbound" href="https://ftc-events.firstinspires.org/2024/FPERR/awards">Winning Alliance</a> · <a aria-label="Division Control Award (external site)" class="outbound" href="https://ftc-events.firstinspires.org/2024/FPERRSEC/awards">Division Control Award</a></p>
+</div>
+</details></section><section class="brief-note" id="aiming"><details class="chapter-fold"><summary>Scoring on the move</summary>
+
+<div>
+
+<p>I developed the aiming algorithm that made us China’s first FTC team to score on the move in DECODE. I calculated how far the robot’s motion would carry a ball during its flight, then shifted our aim in the opposite direction.</p><p>Every shot went in when we filmed our first successful run in 2025. On Halloween in 2026, we took the old robot out again. It was still just as accurate.</p>
+<p>We spent two months calibrating the launcher. Before nationals, I shared our method and the conditions under which it lost accuracy. I later found a problem with the calculation itself. Adjusting the launcher to change horizontal speed could also change the ball’s time in the air.</p>
+<figure class="archive trajectory"><div><a href="arcs.webp"><img alt="Hand-drawn arcs comparing launch positions and landing points" decoding="async" height="1011" loading="lazy" src="arcs.webp" width="900"/></a><a href="flight.webp"><img alt="Recorded flight from right to left, with a fitted curve and a higher arc that ignores drag" decoding="async" height="608" loading="lazy" src="flight.webp" width="1080"/></a></div><figcaption>Foshan · From a sketch to a measured flight. The ball travels from right to left. The green curve ignores drag and runs above the recorded points.</figcaption></figure><div class="refs"><a data-run="" href="first-run.mp4">Watch our first run · 0:55</a><a href="#steady">Try steady compensation ↑</a>
+<a href="../control/">How I calculated and tested our aim →</a>
+<a aria-label="Team guide in Chinese (external site)" class="outbound" href="https://mp.weixin.qq.com/s/mv4ogIyT3ojhDU6DUsz63A" hreflang="zh">Team guide in Chinese</a>
+<a href="field.webp">Practice field photo</a></div>
+</div>
+</details></section><section class="brief-note" id="launchers"><details class="chapter-fold"><summary>One intake, two ball sizes</summary>
+
+<div>
+
+<p>Our competition robot used a separate turret for each ball size. I spent eight hours on the first day of testing working through assembly problems, including loose hardware and play in the smaller turret. I rewrote the controls for both turrets, tuned the autonomous routine and adjusted the larger launcher’s motor power as battery voltage fell. We won the Hangzhou qualifier with Team 19859.</p><figure class="archive routing"><div><a href="large-route.webp"><img alt="Large blue ball guided upward into the large launcher" decoding="async" height="550" loading="lazy" src="large-route.webp" width="651"/></a><a href="small-route.webp"><img alt="Small yellow ball traveling over the bend to the other launcher" decoding="async" height="499" loading="lazy" src="small-route.webp" width="648"/></a></div><figcaption>2026–27 · One entrance, two routes. The large ball goes up. The smaller one continues around the bend to its own turret.</figcaption></figure>
+<p>After Hangzhou, I tried to replace both turrets with one lighter launcher. I designed, 3D-printed and tested bearing guides that let the flywheel slide back for a larger ball. Some balls spun in place. Reviewing the video, I suspected the balls’ stiffness was affecting both the wheel’s travel and the pressure on the ball. We kept the prototype off the competition robot.</p>
+<div class="refs">
+<a aria-label="Hangzhou results (external site)" class="outbound" href="https://ftc-events.firstinspires.org/2026/CNHAQ1/awards">Hangzhou results</a>
+</div>
+</div>
+<figure class="archive previous"><div><a href="turret.webp"><img alt="Exploded CAD view of the earlier DECODE turret with its flywheel and drive components" decoding="async" height="760" loading="lazy" src="turret.webp" width="946"/></a></div><figcaption>For comparison · Our earlier DECODE launcher, from the Foshan notebook.</figcaption></figure><figure class="archive surface"><div><a href="surface.webp"><img alt="Launch speed as a function of distance and angle for a one-meter rise" decoding="async" height="347" loading="lazy" src="surface.webp" width="512"/></a></div><figcaption>2026–27 · For a target one meter higher, each point gives a speed that works in the ideal model. Fix the turret angle and a single slice gives speed versus distance.</figcaption></figure><figure class="board-photo"><a href="turrets.webp"><img alt="Whiteboard sketch separating the small and large shooter controls" decoding="async" loading="lazy" src="turrets.webp"/></a><figcaption>How we split the controls between the two turrets.</figcaption></figure></details></section><section class="brief-note" id="feedback"><details class="chapter-fold"><summary>Should the next shot get more power?</summary>
+
+<div>
+<p>I introduced software-controlled power distribution on our robot. One problem was deciding when to change the power going to the launcher.</p>
+<p>Two things can slow a flywheel down. Launching a ball takes energy out of the wheel for a moment. As the battery drains, the same motor command can keep producing too little power.</p>
+<p>As battery voltage falls, I raise the feedforward gain kF to keep the flywheel on speed. Feedback corrects the short dip after a shot. For finer adjustments to the baseline, I look for a persistent error over ten consecutive readings while the robot is moving slowly.</p>
+<figure class="notebook-shots season"><div><a href="bench.webp"><img alt="A teammate working on the robot beside the intake rollers and red flywheel" decoding="async" loading="lazy" src="bench.webp"/></a><a href="test.webp"><img alt="A laptop, measuring tape and yellow game pieces on the practice field" decoding="async" loading="lazy" src="test.webp"/></a></div><figcaption>From the workshop to the field · Team 19600, 2026–27.</figcaption></figure><figure class="archive plots"><div><a href="hood.webp"><img alt="Hood setting rises with distance and gradually levels off" decoding="async" height="214" loading="lazy" src="hood.webp" width="336"/></a><a href="rpm.webp"><img alt="Flywheel RPM increases more steeply at longer distances" decoding="async" height="206" loading="lazy" src="rpm.webp" width="363"/></a></div><figcaption>Our aiming curves from the 2026–27 notebook. As distance increases, the hood setting levels off while flywheel speed climbs faster. The dots are calibration samples and the dotted lines are polynomial fits.</figcaption></figure><div class="refs"><a href="../control/#flywheel">How the controller handles repeated shots →</a></div>
+</div>
+</details></section><section class="brief-note" id="timing"><details class="chapter-fold"><summary>When does a motor start to respond?</summary>
+
+<div>
+
+<p>I took apart an encoder wheel and coupled it to a motor, then a servo, using a hex shaft. I timed the interval between each command and the first change in the encoder reading. In this unloaded setup, I measured about 38 milliseconds for the motor and just over 60 for the servo.</p>
+<p>On the robot, I logged flywheel speed while cutting power to a spinning wheel. It began slowing almost immediately. Reaching the lower speed needed for a shot could still take 300 milliseconds. That distinction mattered when I tested whether predicting a stop would let us shoot accurately through it.</p>
+<div class="refs"><a href="../motion/#flywheel">How I tested the delay →</a></div>
+</div>
+</details></section><section class="brief-note" id="uncertainty"><details class="chapter-fold"><summary>How much of the goal can I use?</summary>
+
+<div>
+
+<p>My neural network nearly halved the error in our velocity forecast 120 milliseconds ahead. In simulation, using that forecast nearly doubled the error in how far the ball traveled. The flywheel can take 300 milliseconds to slow down enough.</p>
+<p>I’m estimating how much of the goal’s opening we need to allow for position error and the spread of our shots. The remaining space tells me how far short of center I can aim to give us room to overshoot when the driver brakes.</p>
+<div class="refs"><a href="#budget">Try the two extremes ↑</a>
+<a href="../motion/">Compare four prediction intervals →</a>
+<a href="../control/#braking">Allowing for braking error →</a>
+</div>
+</div>
+</details></section><section class="brief-note" id="mentoring"><details class="chapter-fold"><summary>Teaching three programmers to diagnose a miss</summary>
+
+<div>
+
+<p>To explain the shooting algorithm, I broke it down by what could go wrong. Did we know <a href="../control/#position">our location</a>? Could we hit <a href="../control/#calibration">the shot at rest</a>? Had we accounted for <a href="../control/#flight">our motion</a>? Did the flywheel reach <a href="../control/#flywheel">the requested speed</a>?</p>
+<p>I encouraged the three new programmers to explain how we’d solved each problem. The next day, they presented the algorithm themselves.</p>
+<div class="refs"><a href="../control/#calibration">The four steps we worked through →</a></div>
+</div>
+</details></section><section class="brief-note" id="ai"><details class="chapter-fold"><summary>Who can fix it between matches?</summary>
+<p>I have two rules about using AI on our team.</p>
+<ol class="rules"><li><strong>Experiment with it.</strong> I encourage new programmers to ask AI questions, plan tests, analyze data and even draft code.</li>
+<li><strong>Own the competition code.</strong> Before generated code goes on the competition robot, the programmer either rewrites it by hand or goes through it with me in a code review.</li></ol>
+<p>A program can improve faster than the person writing it. Between matches, that person has to find the bug. In front of the judges, they have to explain the fix. And if I signed off on the code that broke, that’s on me.</p>
+<div class="refs"><a href="../projects/#agency">Can a machine be responsible? →</a></div></details></section></main><footer class="wrap"><a href="../projects/#robotics">← Projects</a><a href="#top">Back to top ↑</a></footer></body></html>

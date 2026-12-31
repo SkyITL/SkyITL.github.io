@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects — Sky Liu</title><link rel="canonical" href="https://skyitl.github.io/projects/">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../notes.css"><link rel="stylesheet" href="../style.css?v=musings1"><link rel="stylesheet" href="../fieldwork.css?v=3a36e4f657"><script defer src="../fieldwork.js?v=0e84471367"></script><link rel="stylesheet" href="../navigation.css?v=d565bb186d"><script defer src="../navigation.js?v=e15567c13e"></script></head>
+<body id="top" class="notebook projects">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="wrap" aria-label="Main"><a class="brand" aria-label="Sky Liu, home" href="../"><img src="../assets/sky.webp" width="34" height="34" alt="">Sky Liu</a><a href="../projects/" aria-current="page">Projects</a><a href="../writing/">Writing</a><a href="../about/">About</a><a href="https://github.com/SkyITL">GitHub ↗</a></nav></header>
+<main class="paper" id="main">
+<div class="lineup"><h1>Projects</h1><div class="featured"><a href="../ftc/"><img alt="" src="../assets/intake.webp"/>FTC 19600 →</a><a href="../hands/"><img alt="" src="../assets/paths.svg"/>ArcaeaAI →</a><a href="../pomelo/"><img alt="" src="../assets/board.svg"/>Pomelo Bay →</a></div></div>
+<div aria-label="Project categories" class="jump" role="navigation"><a href="#robotics">Robotics</a><a href="#models">Simulation and AI</a><a href="#learning">Language &amp; teaching</a><a href="#software">Other software</a></div>
+<section class="index" id="robotics">
+<div class="index-lead"><h2>Robotics</h2><a class="index-visual" data-run="" href="../ftc/first-run.mp4">
+<span class="play-still"><img alt="" height="960" loading="lazy" src="../ftc/first-run.webp" width="480"/></span>
+<span>First video · 0:55</span></a></div>
+<div class="index-item" id="control">
+<h3>Shooting on the move</h3>
+<p>Stopping to shoot cost us time on every trip across the field. I wrote and tuned the aiming code that made Team 19600 <strong>the first FTC team in China to score on the move in DECODE.</strong></p>
+<div class="refs"><a href="../control/">Control design →</a><a href="../ftc/">Interactive demo →</a><a href="https://mp.weixin.qq.com/s/mv4ogIyT3ojhDU6DUsz63A" hreflang="zh">Original guide</a></div>
+</div>
+<div class="index-item" id="prediction">
+<h3>Should we predict our speed at release?</h3>
+<p>For our shooter, no. The flywheel responded almost immediately when I cut power. In simulation, aiming with our current velocity gave us less range error than any of my four forecasts.</p>
+<div class="refs"><a href="../motion/">Compare the tests →</a><a href="../motion/#deployment">Running on Android →</a><a download="" href="../motion/horizons.csv">Data (CSV) ↓</a></div>
+</div>
+<div class="index-item" id="detectors">
+<h3>Object detection on Limelight 3A</h3>
+<p>MobileNetV2 ran at just 8 frames per second on our robot’s Raspberry Pi, so I tried a smaller model to spot game pieces faster while driving.</p>
+<div class="refs"><a href="../vision/">Vision experiments →</a><a href="https://github.com/SkyITL/FTC-Object-Detection-Tutorial">Training notebook</a><a href="../vision/#smaller">Smaller detector →</a><a href="https://github.com/SkyITL/Decode-1104">DECODE results</a></div>
+</div>
+<div class="index-item" id="navigation">
+<a href="../assets/extrovision-prototype.png"><img alt="Our early wearable prototype" class="thumb" loading="lazy" src="../assets/extrovision-prototype-small.jpg"/></a><h3>ExtroVision</h3>
+<p>As a child I wondered whether sound could guide someone who couldn’t see. I called other schools to recruit co-founders. Our team built an early wearable prototype that separates urgent warnings from personalized spoken guidance. Its effectiveness still needs testing.</p>
+<div class="refs"><a href="https://extrovision.vercel.app/">Project site</a><a href="https://extrovision.vercel.app/system.html">System design</a><a href="https://drive.google.com/file/d/10gqsURu-ir20IOOZsXSdIwjMn_qDFz3D/view?usp=sharing">ArgusAI poster</a></div>
+</div>
+</section>
+<section class="index" id="models">
+<div class="index-lead"><h2>Simulation and AI</h2><a class="index-visual" href="../hands/#replays">
+<span class="hand-still"><img alt="" height="428" loading="lazy" src="../hands/crossing53.webp" width="1104"/></span>
+<span>Watch clips →</span></a></div>
+<div class="index-item" id="planner">
+<h3>ArcaeaAI</h3>
+<p>I wanted my avatar to play Arcaea. In this rhythm game, one finger may have to hold a note while the other crosses over it. I built two simulated hands that plan their paths together. Turning the hands cleared five misses in one crossing but cost two hits over the whole song.</p>
+<div class="refs"><a href="../hands/#design">Planning method →</a><a href="../hands/#crossings">Crossing tests →</a><a href="../hands/#perception">Vision test →</a><a href="../hands/">Compare runs →</a></div>
+</div><div class="index-item" id="neuro">
+<h3>NeuroAI</h3>
+<small class="side-year">Just for fun · Years 9–10</small>
+<p>I got into AI because I wanted to talk to an avatar. I ended up buying an M3 Max with 128 GB of memory so I could try fine-tuning Llama 2 70B at home.</p>
+<p>Before I had Codex, I followed tutorials and typed everything out by hand. Once I tried fixing a file format mismatch by changing one extension in the code. The terminal rewarded me with a whole page of errors. Somehow I enjoyed this enough to enter NOAI, an AI olympiad.</p>
+<details class="audio-story"><summary>Why wouldn’t the avatar’s mouth move?</summary>
+<p>Whisper transcribed my voice. A local model generated a reply and Azure read it aloud. I routed the audio through a virtual cable so VTube Studio could use the volume to open and close the avatar’s mouth.</p>
+<p>The avatar moved when I switched to my microphone. I could hear the voice through my speakers. Then I checked the meters on VB-Cable. Its input was bouncing. Its output was flat.</p>
+<p>After an hour I reinstalled OBS to see what it could hear. The moment I selected the cable as an input, both meters came alive. So did the mouth. Apparently my debugging tool was also the fix.</p></details>
+<div class="refs"><a href="../hands/#origins">How it led to ArcaeaAI →</a><a href="https://mp.weixin.qq.com/s/3Aog_cXLfS7prcAfD2jQtA" hreflang="zh">Fine-tuning diary · 中文</a><a href="https://mp.weixin.qq.com/s/ed7w2ADMC-2ZXpdkK5wYCw" hreflang="zh">Audio debugging · 中文</a></div>
+</div>
+<div class="index-item" id="evacuation">
+<a href="../assets/evacuation-simulation.png"><img alt="Rescue routes in our evacuation simulator" class="thumb" loading="lazy" src="../assets/evacuation-simulation-small.jpg"/></a><h3>HiMCM · Fire evacuation simulator</h3>
+<p>For HiMCM, I designed a rescue algorithm and built a simulator to test what happens when routes become blocked. Our team earned Honorable Mention in HiMCM 2025.</p>
+<div class="refs"><a href="https://github.com/SkyITL/HiMCM-2025-17235-Codebase">Team repository</a><a href="https://github.com/SkyITL/HiMCM-2025-17235-Codebase/blob/main/simulator.py">Simulator</a><a href="https://github.com/SkyITL/HiMCM-2025-17235-Codebase/blob/main/pathfinding.py">Pathfinding</a></div>
+</div>
+<div class="index-item" id="emoji">
+<h3>Emotion in dialogue</h3>
+<p>I combined Emoji2Vec with dialogue models. On my relabeled and reshuffled dataset, graph attention reached 78.16% accuracy, graph convolution 76.44%, and the base recurrent model 79.2%.</p>
+<div class="refs"><a href="https://drive.google.com/file/d/18AATx_1mFEyiMuzRpWUV1Tu0AvR9pzP1/view?usp=sharing">Research poster</a><a href="https://drive.google.com/file/d/17JfL6L1uk8CGrFAf4PNG01A5jrKlpjiJ/view?usp=sharing">Model diagram</a></div>
+</div>
+<div class="index-item" id="agency">
+<h3>GPT-2 and moral agency</h3>
+<p>In my IB Extended Essay, I asked whether GPT-2 could have chosen to respond differently to the same prompt. Sampling explains how it can produce different answers. I argued that variation alone cannot establish moral responsibility.</p>
+<div class="refs"><a href="https://mp.weixin.qq.com/s/hFzEd7JIFRWHbgzIRhikcg" hreflang="zh">Earlier writing on machine consciousness</a></div>
+</div>
+</section>
+<section class="index" id="learning">
+<h2>Language and teaching</h2>
+<div class="index-item" id="lingo">
+<h3>LingoHub</h3>
+<p>I rated 460 linguistics problems for our school club and built a judge that can evaluate diagrams and written arguments. The companion map connects 84 concepts across 14 sections.</p>
+<div class="refs"><a href="../lingohub/">Try the puzzle →</a><a href="https://www.lingohubs.org/">Problem bank</a><a href="https://www.lingohubs.org/roadmap">Learning map</a><a href="https://github.com/SkyITL/Lingohub">Code</a><a href="https://github.com/SkyITL/Lingohub/blob/main/backend/src/services/llmEvaluator.ts">AI evaluation</a></div>
+</div>
+<div class="index-item" id="teachers">
+<h3>Pomelo Bay</h3>
+<p>I teach children to program and coordinate volunteer teachers. I also built a four-week scheduler and a WeChat homework tool.</p>
+<div class="refs"><a href="../pomelo/">Try a lesson →</a><a href="https://pomelobay.ykpao.com/">Volunteer program</a><a href="https://mp.weixin.qq.com/s/WaBm-wykVhNlfkqDZbjCGQ" hreflang="zh">Scheduler notes</a><a href="https://mp.weixin.qq.com/s/3cHDQvThKxjUysJdGCYdxA" hreflang="zh">Homework tool</a></div>
+</div>
+<div class="index-item" id="workshop">
+<h3>π-Catalyst</h3>
+<p>I helped 15 beginners build and present their first programs in an afternoon. We used AI to implement one feature at a time and checked the result after each change.</p>
+<div class="refs"><a href="https://mp.weixin.qq.com/s/8sP5ayo6Po9PY00MWPi3uA" hreflang="zh">Workshop announcement</a></div>
+</div>
+<div class="index-item" id="posts">
+<h3>Mini-Dora’s Musings</h3>
+<p>I’ve written more than 1,500 educational posts on WeChat, including pieces on file compression, mathematics and engineering.</p>
+<div class="refs"><a href="../writing/">15 selected essays in Chinese and English →</a><a href="https://mp.weixin.qq.com/s/uL6BaYtAq4Ir8jjdIH6bWA" hreflang="zh">Compressing files</a><a href="https://mp.weixin.qq.com/s/eCalC15YHpeYFMhf05Eviw" hreflang="zh">Compressing a proof</a></div>
+</div>
+<div class="index-item"><h3>Social Justice Watcher</h3><p>I helped organize and report on writing and art competitions that drew over 1,800 students worldwide.</p><div class="refs"><a href="https://www.socialjusticewatcher.org/">Community site</a></div></div></section>
+<section class="index" id="software">
+<h2 id="bio">Other software</h2>
+<div class="index-item" id="philine">
+<h3>Philine</h3>
+<small class="side-year">Just for fun · Years 9–10</small>
+<p>I made a keyboard rhythm game in Python. Then I let the lines swing across the screen while the notes were still on their way. Can you keep the beat?</p>
+<div class="refs"><a href="../philine/">Try a moving line →</a><a href="https://github.com/SkyLiu101/philine">Repository</a><a href="https://github.com/SkyLiu101/philine/blob/main/src/notes.py">Note movement</a></div>
+</div><div class="index-item" id="utilities">
+<h3>TrueMute</h3>
+<p>A macOS utility for keeping the output muted and restoring the previous volume. I built it so my classmates couldn’t turn the volume all the way up and replay the last track. :)</p>
+<div class="refs"><a href="https://github.com/SkyITL/TrueMute">Repository</a><a href="https://mp.weixin.qq.com/s/q6R7KWKALxyRCav0e8fRNg" hreflang="zh">Development notes</a></div>
+</div>
+
+</section>
+</main><footer class="wrap"><a href="../">← Home</a><a href="#top">Back to top ↑</a></footer></body></html>

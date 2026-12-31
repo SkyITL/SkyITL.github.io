@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <linearGradient id="cover" x2="0.2" y2="1">
+  <stop stop-color="#5cf3cb"/><stop offset=".58" stop-color="#12987a"/><stop offset=".82" stop-color="#056357"/><stop offset="1" stop-color="#073f3f"/>
+ </linearGradient>
+ <linearGradient id="edge">
+  <stop stop-color="#00262a"/><stop offset=".12" stop-color="#116961"/><stop offset=".45" stop-color="#80cabe"/><stop offset=".78" stop-color="#c2ebd6"/><stop offset="1" stop-color="#427f7a"/>
+ </linearGradient>
+ <linearGradient id="paper">
+  <stop stop-color="#085859"/><stop offset=".1" stop-color="#4c9e96"/><stop offset=".37" stop-color="#e3fff4"/><stop offset=".6" stop-color="#c4e9dc"/><stop offset=".94" stop-color="#78b2b2"/><stop offset="1" stop-color="#faffee"/>
+ </linearGradient>
+ <linearGradient id="lit" x1="0" x2="1" y1=".5" y2=".36">
+  <stop stop-color="#0d605d"/><stop offset=".18" stop-color="#6db9ad"/><stop offset=".58" stop-color="#e2fff0"/><stop offset="1" stop-color="#fffdf4"/>
+ </linearGradient>
+ <linearGradient id="shade" x1="0" x2=".95" y1=".5" y2=".37">
+  <stop stop-color="#185f61"/><stop offset=".18" stop-color="#74ada5"/><stop offset=".5" stop-color="#e8fff3"/><stop offset="1" stop-color="#96cfca"/>
+ </linearGradient>
+ <linearGradient id="ribbon"><stop stop-color="#ba4437"/><stop offset=".32" stop-color="#ff734a"/><stop offset="1" stop-color="#ffae66"/></linearGradient>
+ <g id="leaves">
+  <path d="M-2 370 C64 323 157 340 277 305 Q281 302 279 293 L242 125 Q241 121 234 122 Q74 135 0 190Z" fill="url(#cover)" stroke="#26bd94" stroke-width="2"/>
+  <path d="M0 359 Q36 335 88 331 L258 302 L231 130 Q92 129 0 192Z" fill="url(#edge)" stroke="#8dffcd" stroke-width="1.5"/>
+  <path d="M0 355 C75 313 168 335 256 298 L231 128 Q72 120 0 185Z" fill="url(#paper)" stroke="#bffff0"/>
+  <path d="M0 350 C76 296 166 338 255 293 L226 125 Q80 100 0 187Z" fill="url(#edge)" stroke="#e1fff4" stroke-width="2"/>
+  <path d="M0 348 C75 287 168 337 254 287 L226 118 Q96 97 0 187Z" fill="url(#paper)" stroke="#bbffe9"/>
+  <path d="M0 345 C77 277 168 332 253 279 L226 110 Q97 96 0 187Z" fill="url(#edge)" stroke="#defff8" stroke-width="2"/>
+  <path d="M0 343 C78 267 168 330 252 271 L226 103 Q81 80 0 187Z" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
+  <path d="M0 342 C78 251 165 322 248 260 L222 93 Q81 80 0 187Z" fill="url(#edge)" stroke="#ccf8e8" stroke-width="2"/>
+  <path d="M0 342 C78 242 171 317 245 248 L215 80 Q71 65 0 187Z" fill="url(#paper)" stroke="#dcfff9" stroke-width="2"/>
+  <path d="M0 341 C75 226 171 315 238 236 L205 74 Q68 50 0 187Z" fill="url(#edge)" stroke="#bafcea" stroke-width="2"/>
+  <path d="M0 339 C68 221 171 294 229 219 L205 64 Q68 50 0 187Z" fill="url(#paper)" stroke="#dafee2" stroke-width="2"/>
+ </g>
+ <path id="leaf" d="M0 339 C53 228 171 275 217 198 L188 43 C160 91 43 48 0 183Z"/>
+ <path id="line" d="M27 286 C78 225 148 243 189 202" fill="none" stroke="#215a58" stroke-width="3"/>
+ <g id="notes" opacity=".39">
+  <use xlink:href="#line"/><use xlink:href="#line" x="-2" y="-12"/><use xlink:href="#line" x="-4" y="-24"/><use xlink:href="#line" x="-6" y="-36"/><use xlink:href="#line" x="-8" y="-48"/>
+  <use xlink:href="#line" x="-10" y="-70"/><use xlink:href="#line" x="-12" y="-82"/>
+ </g>
+</defs>
+<g transform="translate(300 -5)">
+ <use xlink:href="#leaves" transform="scale(-1 1)"/>
+ <use xlink:href="#leaves"/>
+ <path d="M-24 358 Q0 365 24 358 L24 368 Q0 381 -24 368Z" fill="url(#cover)"/>
+ <use xlink:href="#leaf" fill="url(#shade)" stroke="#dcfff6" stroke-width="2" transform="scale(-1 1)"/>
+ <use xlink:href="#notes" transform="scale(-1 1)"/>
+ <use xlink:href="#leaf" fill="url(#lit)" stroke="#fff" stroke-width="2"/>
+ <use xlink:href="#notes"/>
+ <path d="M87 272 Q91 288 94 315 L101 378 L117 360 L136 372 L125 307 Q122 283 118 265Z" fill="url(#ribbon)"/>
+ <path d="M0 339 C36 227 123 239 157 137 L136 0 C111 55 34 52 0 183Z" fill="url(#lit)" stroke="#f6fff4" stroke-width="2" transform="matrix(-1 0 0 .94 0 20)"/>
+ <path d="M0 339 C28 208 74 222 98 153 L84 26 Q26 85 0 183Z" fill="url(#shade)" stroke="#d4f8f0" stroke-width="1.5" transform="scale(-1 1)"/>
+</g></svg>

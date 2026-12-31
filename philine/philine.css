@@ -1,0 +1,35 @@
+.notebook.philine .paper{padding-top:0;width:min(88%,1160px)}
+.philine header,.phi-stage{background:#080916;color:white}
+.phi-stage{display:grid;grid-template-columns:46% 49%;gap:5%;align-items:center;box-shadow:0 0 0 100vmax #080916;clip-path:inset(0 -100vmax);padding:clamp(22px,5vh,68px) 0 clamp(44px,7vh,80px)}
+.phi-lead a{display:inline-block;padding:12px 0;color:#acdaff;font-size:16px}
+.phi-lead h1{font-size:clamp(84px,9vw,137px);color:#a4deff;background:linear-gradient(110deg,#a9f2ff,#ac97ff 50%,#ffb377);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.08;width:fit-content;padding-right:.07em;margin-left:-.04em;letter-spacing:-.072em}
+.phi-lead p{color:#babbcf;font-size:clamp(18px,1.7vw,23px);letter-spacing:-.024em;line-height:1.45;max-width:22em}
+.phi-lead .phi-question{font-size:clamp(26px,2.6vw,40px);line-height:1.14;letter-spacing:-.042em;color:white;font-weight:600;margin-top:18px}
+.phi-panel{min-width:0}
+.phi-panel svg{width:100%;display:block;mask-image:linear-gradient(0deg,transparent,#000 15%,#000 82%,transparent)}
+.phi-controls{max-width:420px;margin:4px auto 0}
+.phi-action,.phi-controls label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phi-controls button{background:#f5f7ff;color:#101125;font-size:18px;font-weight:600;border-radius:30px;min-width:112px;min-height:48px;padding:11px 18px}
+.phi-controls button[data-playing]{background:#ffc076}
+.phi-controls output{font-variant-numeric:tabular-nums}
+#feedback{font-weight:550;font-size:clamp(16px,1.48vw,21px);letter-spacing:-.02em;text-align:right}
+.phi-controls p{font-size:16px;color:#dcdff6;margin:16px 0 25px}
+.phi-controls label{font-size:15px;color:#bbbfd3}
+#offset{color:#b4e7ff;text-align:right}
+.phi-controls input{display:block;width:100%;margin:0;min-height:44px;accent-color:#9ddaff}
+.phi-controls kbd{font:inherit;color:white;border:1px solid #8189ad;border-radius:5px;padding:1px 6px}
+.phi-story{max-width:750px;margin:auto;padding-top:clamp(40px,6vw,76px)}
+.phi-story h2{font-size:clamp(29px,3.6vw,47px)}
+.phi-story p+h2:not(:nth-child(2)){margin-top:54px}
+@media(max-width:800px){
+ .phi-stage{display:block;padding:10px 0 32px}
+ .phi-panel,.phi-lead{max-width:520px;margin:auto}
+ .phi-panel svg{max-height:280px}
+ .phi-lead h1{font-size:clamp(62px,16vw,92px)}
+ .phi-lead .phi-question{margin-top:10px}
+ .phi-lead p+p{font-size:17px;margin-top:10px}
+ .phi-controls p{font-size:15px;margin:13px 0 18px}
+ .phi-controls label{font-size:14px}
+ .phi-controls button{min-width:94px}
+}
+@media(forced-colors:active){.phi-lead h1{-webkit-text-fill-color:CanvasText}}

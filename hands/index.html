@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>ArcaeaAI — Sky Liu</title><link href="https://skyitl.github.io/hands/" rel="canonical"/>
+<link href="../assets/mark.svg" rel="icon"/><link href="../notes.css" rel="stylesheet"/><link href="../style.css?v=musings1" rel="stylesheet"/><script defer="" src="../hands.js"></script><script defer="" src="../trace.js"></script><link href="../navigation.css?v=d565bb186d" rel="stylesheet"/><script defer="" src="../navigation.js?v=e15567c13e"></script><link href="arc.css?v=9426bc0ff082" rel="stylesheet"/><script defer="" src="arc.js?v=e90ac62bcfb0"></script></head>
+<body class="notebook hands" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav aria-label="Main" class="wrap"><a aria-label="Sky Liu, home" class="brand" href="../"><img alt="" height="34" src="../assets/sky.webp" width="34"/>Sky Liu</a><a aria-current="true" href="../projects/">Projects</a><a href="../writing/">Writing</a><a href="../about/">About</a><a href="https://github.com/SkyITL">GitHub ↗</a></nav></header><div class="wayfinding"><div class="location-bar">
+<div aria-label="Breadcrumb" class="trail" role="navigation">
+<a aria-label="Home" class="home-link" href="../"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M3 10 12 2.5 21 10v10a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"></path></svg></a>
+<a href="../projects/#planner">Projects</a><span aria-current="page" title="ArcaeaAI">ArcaeaAI</span></div><details class="local-menu"><summary><span class="section-name">Sections</span><span class="mobile-label">Sections</span></summary>
+<div aria-label="On this page" class="local-links" role="navigation"><strong>On this page</strong><a href="#main">Overview</a><a href="#comparison">Missed notes</a><a href="#tracking">Fingertip paths</a><a href="#replays">Hand positions</a><a href="#origins">Phone recordings</a><a href="#design">Planning method</a><a href="#thanks">QQ conversation</a><a href="#paths">Experiments</a><a href="#crossings">Crossing tests</a><a href="#perception">Vision test</a></div></details></div></div>
+<main class="paper" id="main"><div class="reveal"><div class="intro"><p class="eyebrow">ArcaeaAI</p><h1>Where should the other hand go?</h1><p class="lede">I play Arcaea competitively. I can take the shortest path to a note and still tie my hands in a knot two notes later. I built a simulation to try a different route.</p></div><div class="cross"><img alt="Illustration of two fingertip paths crossing" src="../assets/paths.svg"/></div></div><h2 class="passage" id="comparison">Five misses. <em>Then zero.</em></h2><p class="context">At 96 seconds, I tried turning the simulated hands. Compare that crossing with the whole song.</p><div class="demo results">
+<h3>Missed notes</h3>
+<div aria-label="Select passage" class="pills" role="group">
+<button aria-pressed="true" data-portion="0">Whole song</button>
+<button aria-pressed="false" data-portion="1">92–95 s</button>
+<button aria-pressed="false" data-portion="2">96–98 s</button>
+</div>
+<div aria-live="polite" class="bars">
+<div>Original planner<strong>50</strong><div><i></i></div></div>
+<div>Paired fingertip paths<strong>36</strong><div><i></i></div></div>
+<div>Paired paths + hand orientation<strong>38</strong><div><i></i></div></div>
+</div>
+<p aria-live="polite" class="note" id="result-note"></p>
+</div>
+<p>Across the whole song, the same change cost me two notes. At 92–95 seconds, planning the fingertips together had already cleared all six misses. A hit can still be mistimed.</p>
+<section id="tracking"><h2>Follow the crossing</h2><p>Slide through the recorded positions of two points in the orientation-assisted run. The trails show the previous half second.</p>
+<button aria-controls="trace" class="fire" id="loadTrace">Explore recording · 18 KB</button><span id="status" role="status"></span><div class="trace" hidden="" id="trace"><b>Paired paths + orientation</b><svg aria-label="Two tracked points on normalized screen coordinates, right and down positive" role="img" viewbox="-60 -60 660 420"><rect fill="#161c36" height="300" stroke="#506183" width="540"></rect><g fill="#ff87c6"><polyline fill="none" stroke="currentColor"></polyline><circle r="11"></circle></g><g fill="#63e3ff"><polyline fill="none" stroke="currentColor"></polyline><circle r="11"></circle></g></svg>
+<label for="time">Scrub recording <output id="clock">96.833 s</output></label><input id="time" max="389" min="0" type="range" value="145"/><div class="legend">Pointer 7 <span>Pointer 13</span></div></div>
+<div class="refs"><a download="" href="../assets/orientation-trace.csv">390 samples · 30 fps (CSV)</a></div>
+<details><summary>Compare the original and paired routes</summary><figure><a href="../assets/paired-routes.svg"><img alt="Original dashed and paired solid fingertip routes at 94.167–94.700 and 96.817–97.350 seconds" loading="lazy" src="../assets/paired-routes.svg"/></a><figcaption>Original routes are dashed, paired routes solid. Both plots use millimeters with positive y upward. Open the plots to enlarge.</figcaption></figure></details></section>
+<section id="replays"><p class="eyebrow">Cyaegha · Pose study · Half speed</p>
+<h2>Same touch. Different wrist.</h2><p>In a separate study, I kept the contact points fixed and tried different hand positions. These clips compare planned poses before testing how the hands would move under physical constraints.</p>
+<div aria-label="Choose a clip" class="takes" hidden="" role="group"><button aria-controls="take0" aria-pressed="true">Watch the wrist</button><button aria-controls="take1" aria-pressed="false">Watch the fingertips</button></div><div class="take" id="take0"><div class="panes"><span>Original pose</span><span>Alternative pose</span></div>
+<button aria-label="Play clip 1 at half speed" class="preview" hidden=""><img alt="" height="428" loading="lazy" src="crossing53.webp" width="1104"/><span>▶ Play · 9 s</span></button>
+<video aria-describedby="hint0" aria-label="Watch the wrist, original versus alternative" controls="" height="428" playsinline="" preload="none" src="crossing53.mp4" width="1104"></video>
+<p id="hint0"><strong>52.2–56.6 s</strong> Near the end, the red hand swings across the blue fingertip on the left. On the right, the wrist turns to leave it room.</p></div><div class="take" id="take1"><div class="panes"><span>Original pose</span><span>Alternative pose</span></div>
+<button aria-label="Play clip 2 at half speed" class="preview" hidden=""><img alt="" height="428" loading="lazy" src="crossing77-branches.webp" width="1104"/><span>▶ Play · 9 s</span></button>
+<video aria-describedby="hint1" aria-label="Watch the fingertips, original versus alternative" controls="" height="428" playsinline="" preload="none" src="crossing77-branches.mp4" width="1104"></video>
+<p id="hint1"><strong>75.4–80.0 s</strong> Halfway through, the blue fingertip disappears under the other hand on the left. On the right, both dots stay visible at that moment.</p></div></section><section id="origins">
+<p class="eyebrow">ArcaeaAI · On the phone</p>
+<h2>Why I wanted it to run live</h2>
+<p>I’d given my <a href="../projects/#neuro">NeuroAI avatar</a> a voice. Now I wanted to give it hands and livestream it playing Arcaea.</p>
+<p>I kept trying to get the simulation fast enough to stream. When I ran out of time, I posted these two recordings. In both runs the simulator knew the chart in advance. I don’t count the scores as my own.</p>
+<div class="phone-runs">
+<a class="phone-run" href="https://www.bilibili.com/video/BV1FF1vzFEyi/">
+<span class="run-meta">Dec 1, 2026 · 2:41</span><strong>Sheriruth on my phone</strong>
+<span>My phone registered the simulated fingers’ touches. Drawing the hands live slowed everything down, so I rendered them afterward from the log.</span><b>Watch on Bilibili ↗</b></a>
+<a class="phone-run" href="https://www.bilibili.com/video/BV1uFk4zjEBD/">
+<span class="run-meta">Dec 4, 2026 · 2:37</span><strong>A surprise Pure Memory</strong>
+<span>I capped speed and acceleration and made the timing less precise. Every note still came back “Pure.” My next question was whether a person would actually move that way.</span><b>Watch on Bilibili ↗</b></a>
+</div>
+<details class="run-credits"><summary>Sources and credits</summary>
+<ul>
+<li><a href="https://www.bilibili.com/video/BV1ohHg67E6v/" hreflang="zh">DFvX_2142’s Arcahv video</a> inspired me to simulate two hands playing Arcaea.</li>
+<li>I studied how <a href="https://github.com/riptideiv/arccreate-gameplay-sim">riptideiv’s simulator</a> plans which hand crosses over the other. I used its rotation code to test hand positions around a fixed fingertip.</li>
+<li>I adapted <a href="https://github.com/GodotVR/godot-xr-tools/tree/master/addons/godot-xr-tools/hands">DigitalN8m4r3’s hand models</a> from Godot XR Tools, adjusting the proportions, joints and materials.</li>
+</ul>
+<p>I used MuJoCo to simulate contact and collisions. Codex assisted with the code.</p></details>
+</section><section id="design">
+<h2>Designing the movement</h2>
+<p>I met a Tsinghua student on Bilibili. On December 7, he sent me his group’s plan for two to four robotic arms that could play Arcaea. Four days later, while writing up my advice, I found a way to simplify my own simulation. I could plan where the fingertips went first and work out how to turn the hands afterward.</p><aside aria-label="QQ messages in English and Chinese" class="qq" id="thanks">
+<div class="qq-head">QQ · December 11 <span>Sky in blue · Tsinghua student in white</span></div>
+<noscript><style>.qq-pages .exchange[hidden]{display:grid}.qq-pages .exchange+.exchange{margin-top:20px}</style></noscript><div class="qq-links"><a aria-controls="qq-reply" aria-current="true" data-view="reply" href="#qq-reply">Thank you</a><a aria-controls="qq-idea" aria-current="false" data-view="idea" href="#qq-idea">The idea</a><a aria-controls="qq-sent" aria-current="false" data-view="sent" href="#qq-sent">The file</a><a aria-controls="qq-paths" aria-current="false" data-view="paths" href="#qq-paths">Clearance</a><a aria-controls="qq-curves" aria-current="false" data-view="curves" href="#qq-curves">Back to FTC</a></div><div aria-live="polite" class="qq-pages"><div class="exchange" id="qq-reply" style="--source:url(qq-reply.webp)">
+<div class="qq-column" lang="en"><div class="qq-label">English translation</div>
+<div class="qq-translated"><div aria-label="Tsinghua student" class="qq-row in" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:23;--y:19"></span>
+<div class="bubble">First off, thanks for writing all that up. I bow to you! <span aria-hidden="true" class="qq-sprite bow"></span></div></div><div aria-label="Tsinghua student" class="qq-row in" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:23;--y:181"></span>
+<div class="qq-sticker"><span aria-hidden="true" class="qq-sprite sticker-art"></span><b>Amazing!</b></div></div><div aria-label="Tsinghua student" class="qq-row in" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:23;--y:486"></span>
+<div class="bubble">And this is definitely<br/>a big help</div></div><div aria-label="Tsinghua student" class="qq-row in" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:23;--y:649"></span>
+<div class="bubble">In so many ways</div></div></div></div>
+<div class="qq-column" lang="zh-Hans"><div class="qq-label">中文原文</div>
+<a aria-label="放大查看原始 QQ 消息" href="qq-reply.webp"><img alt="首先，辛苦你发这么长一篇了，我要拜谢。
+好厉害！
+然后，这个无疑是很有帮助的
+各个方面上" decoding="async" height="745" loading="lazy" src="qq-reply.webp" width="685"/></a></div></div><div class="exchange" hidden="" id="qq-idea" style="--source:url(qq-idea.webp)">
+<div class="qq-column" lang="en"><div class="qq-label">English translation</div>
+<div class="qq-translated"><div aria-label="Sky" class="qq-row out" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:582;--y:27"></span>
+<div class="bubble">I’d still plan first, but we could split the task up and use a model for it.</div></div><div aria-label="Sky" class="qq-row out" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:582;--y:231"></span>
+<div class="bubble">1) Fingertip paths<br/>2) Finger angle or hand pose</div></div></div></div>
+<div class="qq-column" lang="zh-Hans"><div class="qq-label">中文原文</div>
+<a aria-label="放大查看原始 QQ 消息" href="qq-idea.webp"><img alt="大致就还是先做规划，但做规划这一步可以1拆解2用模型规划（
+拆解成1）指尖运动轨迹 2）指尖朝向（或者手型）" decoding="async" height="381" loading="lazy" src="qq-idea.webp" width="685"/></a></div></div><div class="exchange" hidden="" id="qq-sent" style="--source:url(qq-sent.webp)">
+<div class="qq-column" lang="en"><div class="qq-label">English translation</div>
+<div class="qq-translated"><div class="qq-stamp">12/11 21:28</div><div aria-label="Sky" class="qq-row out" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:582;--y:98"></span>
+<div class="attachment"><div>Arcaea robot<br/>proposal (1)…<small>52.24 KB / Sent</small></div>
+<span aria-hidden="true" class="qq-sprite word"></span></div></div><div class="qq-receipt">They received “Arcaea robot proposal (1).docx”</div></div></div>
+<div class="qq-column" lang="zh-Hans"><div class="qq-label">中文原文</div>
+<a aria-label="放大查看原始 QQ 消息" href="qq-sent.webp"><img alt="12/11 21:28　机械手arcaea方案建议(1).docx　52.24KB / 已发送。对方已成功接收文件。" decoding="async" height="376" loading="lazy" src="qq-sent.webp" width="685"/></a></div></div><div class="exchange" hidden="" id="qq-paths" style="--source:url(qq-paths.webp)">
+<div class="qq-column" lang="en"><div class="qq-label">English translation</div>
+<div class="qq-translated"><div aria-label="Sky" class="qq-row out" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:582;--y:22"></span>
+<div class="bubble">For the fingertip path loss, I mean keeping the hands safely apart and making the paths as short as possible.</div></div><div aria-label="Sky" class="qq-row out" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:582;--y:267"></span>
+<div class="bubble">Feels a bit like shortening a Bézier curve while keeping its curvature low.</div></div></div></div>
+<div class="qq-column" lang="zh-Hans"><div class="qq-label">中文原文</div>
+<a aria-label="放大查看原始 QQ 消息" href="qq-paths.webp"><img alt="姿态设计-指尖路径规划-loss，我的意思是保证安全距离的前提下让路径长度尽量小
+有一种保持曲率最低的前提优化贝塞尔曲线长度的感觉（" decoding="async" height="460" loading="lazy" src="qq-paths.webp" width="685"/></a></div></div><div class="exchange" hidden="" id="qq-curves" style="--source:url(qq-curves.webp)">
+<div class="qq-column" lang="en"><div class="qq-label">English translation</div>
+<div class="qq-translated"><div aria-label="Tsinghua student" class="qq-row in" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:23;--y:20"></span>
+<div class="bubble">Oh?</div></div><div aria-label="Tsinghua student" class="qq-row in" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:23;--y:142"></span>
+<div class="bubble">How so? <span aria-hidden="true" class="qq-sprite think"></span></div></div><div aria-label="Sky" class="qq-row out" role="group">
+<span aria-hidden="true" class="qq-sprite avatar" style="--x:582;--y:265"></span>
+<div class="bubble">It just clicked! We optimize Bézier curves for FTC autonomous paths too.</div></div></div></div>
+<div class="qq-column" lang="zh-Hans"><div class="qq-label">中文原文</div>
+<a aria-label="放大查看原始 QQ 消息" href="qq-curves.webp"><img alt="清华同学　o?　怎么说🤔
+Sky　串起来了都串起来了我们打的比赛自动路线也要优化贝塞尔（" decoding="async" height="457" loading="lazy" src="qq-curves.webp" width="685"/></a></div></div></div></aside>
+<p>I divided the problem into three decisions and used an AI coding assistant to implement the design.</p>
+<ol class="stages">
+<li><strong>Assignment</strong>A neural network decides which hand plays each note in the chart.</li>
+<li><strong>Fingertips</strong>Keeping each contact’s time and position fixed, the planner considers both fingers together several notes ahead.</li>
+<li><strong>Whole hands</strong>Search for orientations that can follow those routes. Check joint limits, clearance above the screen and which hand passes over the other.</li>
+</ol>
+<p>For the path comparisons below, I ran offline simulations with chart data. The Tsinghua group was working on how to make physical arms follow those paths.</p>
+</section><section id="paths">
+<h2>Changing one decision at a time</h2>
+<p>On one chart I kept the network’s hand assignments unchanged. Planning both fingertips together cut collision time by more than half. Changing hand orientation then solved one stubborn passage but cost two hits across the song.</p>
+<table>
+<caption>Three runs on the same chart</caption>
+<thead><tr><th scope="col">Planner</th><th scope="col">Misses</th><th scope="col">Time in collision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Original</th><td>50</td><td>2.673 s</td></tr>
+<tr><th scope="row">Paired paths</th><td>36</td><td>1.019 s</td></tr>
+<tr><th scope="row">Paired paths + orientation</th><td>38</td><td>1.522 s</td></tr>
+</tbody>
+</table>
+<div class="refs"><a href="#main">Compare individual passages →</a><a download="" href="../assets/results.csv">Run data (CSV)</a></div>
+</section><section id="crossings">
+<h2>Would the rule travel to another song?</h2>
+<p>I tested the rule for choosing hand orientation on two charts I hadn’t used to develop it. With the fingertip paths supplied, the rule passed geometry checks for 22 of 22 eligible crossings on one chart and 36 of 44 on the other.</p>
+<p>That leaves eight failures to investigate. The test isolates how the hands cross. Playing a new song in real time from the screen would require another test.</p>
+<div class="refs"><a download="" href="crossings.csv">Crossing checks (CSV)</a></div>
+</section><section id="perception">
+<h2>Was my model watching the screen?</h2>
+<p>In a separate, earlier experiment, I fed a visual policy images from 2.5 seconds earlier in each of two familiar songs. Average distance from the target rose only about 1.1% per hand. I began to question how much the policy relied on the current image.</p>
+<div class="refs"><a download="" href="frames.csv">Image-delay test (CSV)</a></div>
+</section><section class="further">
+<h2>Related work</h2>
+<a href="../motion/#training">Testing what a robot could know <span aria-hidden="true">→</span></a>
+<a href="../projects/#models">Other work in machine learning <span aria-hidden="true">→</span></a>
+</section></main><footer class="wrap"><a href="../projects/#planner">← Projects</a><a href="#top">Back to top ↑</a></footer></body></html>
